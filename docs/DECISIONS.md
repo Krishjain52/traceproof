@@ -22,3 +22,7 @@ the conclusion is right.
 **Agent test cases come from one alert queue.** Choosing innocent cases because the detector
 scored them highly would make the detector fail half the test by design. Both classes are drawn
 from the same alerts, and an "always escalate" baseline is reported.
+
+**Path search is a bounded beam search.** Tracing follows at most 4 hops, moves only forward in
+time, and keeps the largest payments relative to the typical payment in the same currency. It can
+miss a path, so "no cycle found" is never treated as proof that there is none.
