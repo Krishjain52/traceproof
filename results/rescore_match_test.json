@@ -1,0 +1,102 @@
+{
+  "split": "test",
+  "numbers_compared": 119,
+  "identical": 82,
+  "differ_only_through_rows_between_cutoffs": 37,
+  "unexplained": [],
+  "largest_difference": 0.0008851410720570607,
+  "largest_difference_in": "graph_no_v precision at 0.01",
+  "rows_between_cutoffs": [
+    {
+      "model": "gnn",
+      "budget": "0.01",
+      "rows_between_cutoffs": 5,
+      "of_which_fraud": 3
+    },
+    {
+      "model": "gnn",
+      "budget": "0.05",
+      "rows_between_cutoffs": 4,
+      "of_which_fraud": 0
+    },
+    {
+      "model": "gnn",
+      "budget": "0.10",
+      "rows_between_cutoffs": 4,
+      "of_which_fraud": 0
+    },
+    {
+      "model": "graph_no_v",
+      "budget": "0.01",
+      "rows_between_cutoffs": 1,
+      "of_which_fraud": 0
+    },
+    {
+      "model": "graph_no_v",
+      "budget": "0.05",
+      "rows_between_cutoffs": 1,
+      "of_which_fraud": 0
+    },
+    {
+      "model": "graph_no_v",
+      "budget": "0.10",
+      "rows_between_cutoffs": 1,
+      "of_which_fraud": 0
+    },
+    {
+      "model": "logistic",
+      "budget": "0.01",
+      "rows_between_cutoffs": 1,
+      "of_which_fraud": 1
+    },
+    {
+      "model": "logistic",
+      "budget": "0.02",
+      "rows_between_cutoffs": 1,
+      "of_which_fraud": 1
+    },
+    {
+      "model": "logistic",
+      "budget": "0.10",
+      "rows_between_cutoffs": 6,
+      "of_which_fraud": 0
+    },
+    {
+      "model": "rules",
+      "budget": "0.01",
+      "rows_between_cutoffs": 3,
+      "of_which_fraud": 0
+    },
+    {
+      "model": "rules",
+      "budget": "0.02",
+      "rows_between_cutoffs": 1,
+      "of_which_fraud": 0
+    },
+    {
+      "model": "tabular",
+      "budget": "0.01",
+      "rows_between_cutoffs": 1,
+      "of_which_fraud": 1
+    },
+    {
+      "model": "tabular",
+      "budget": "0.02",
+      "rows_between_cutoffs": 3,
+      "of_which_fraud": 2
+    },
+    {
+      "model": "tabular",
+      "budget": "0.05",
+      "rows_between_cutoffs": 4,
+      "of_which_fraud": 1
+    },
+    {
+      "model": "tabular_no_v",
+      "budget": "0.05",
+      "rows_between_cutoffs": 1,
+      "of_which_fraud": 0
+    }
+  ],
+  "match": true
+}

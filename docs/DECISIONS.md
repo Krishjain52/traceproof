@@ -52,3 +52,10 @@ alert time, and a test covers it. (3) The checker revealed whether a future tran
 
 **Known limits the audit raised.** The IBM data is public, so the language model may have seen it. In
 real use fraud labels arrive weeks late, but here training uses labels right up to the split.
+
+**Independent rescoring first failed our check, then was explained.** On test, 82 of 119 numbers were
+identical and the largest difference was 0.0009, above the 0.0005 limit we had guessed in advance.
+The two scorers place a cutoff at different points between the same two validation scores, so ours
+flags 1 to 6 more of the 147,635 payments at 15 cutoffs. The guessed limit was replaced by an exact
+rule: every difference must come from those particular rows. All 37 differences pass it, and altered
+numbers fail it. Average precision matched exactly. Neither set of published numbers was changed.

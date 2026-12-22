@@ -24,6 +24,8 @@ On 147,635 later transactions, the chosen model caught **51.7% of fraud at 39.8%
 
 Graph features did not measurably help: they changed average precision by -0.004 (95% interval -0.011 to +0.002). The graph network lost to XGBoost.
 
+A second scorer, written without seeing the first, checked 119 numbers. 82 were identical. The rest differ by at most 0.0009, because the two place a cutoff slightly differently between the same two scores.
+
 ### Checker (synthetic data)
 
 It caught 1,172 of 1,172 deliberately corrupted claims and wrongly rejected 0 of 461 correct ones.

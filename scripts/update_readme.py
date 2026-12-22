@@ -48,8 +48,12 @@ def fraud(t: dict) -> list[str]:
             f"{graph['difference']:+.3f} (95% interval {graph['interval_95'][0]:+.3f} to "
             f"{graph['interval_95'][1]:+.3f}). The graph network lost to XGBoost.")]  # fmt: skip
     if (m := load("rescore_match_test")) and m["match"]:
-        out += ["", (f"A second scorer, written without seeing the first, compared {m['numbers_compared']} "
-                f"numbers. The largest difference was {m['largest_difference']:.6f}.")]  # fmt: skip
+        text = (
+            f"A second scorer, written without seeing the first, checked {m['numbers_compared']} numbers. "
+            f"{m['identical']} were identical. The rest differ by at most {m['largest_difference']:.4f}, "
+            "because the two place a cutoff slightly differently between the same two scores."
+        )
+        out += ["", text]
     return out
 
 
