@@ -15,7 +15,7 @@ import pandas as pd
 
 from traceproof.eval import agent_report
 from traceproof.eval.metrics import at_threshold, average_precision
-from traceproof.eval.vesta_report import report
+from traceproof.eval.vesta_report import compare_variants, report
 
 RESULTS = Path("results")
 SEALED = Path.home() / "traceproof-sealed"
@@ -24,15 +24,23 @@ SEALED = Path.home() / "traceproof-sealed"
 def score_vesta(sealed: Path, frozen: dict, data: Path = Path("data/vesta")) -> tuple[dict, list]:
     labels = pd.read_parquet(sealed / "vesta/vesta_test_labels.parquet")
     y = labels.set_index("TransactionID").isFraud
-    out, used = {}, []
+    out, used, frames = {}, [], {}
     for variant, thresholds in frozen["vesta_thresholds"].items():
         path = data / f"scores_{variant}_test.parquet"
         frame = pd.read_parquet(path)
         if len(frame) != len(y):
             raise RuntimeError(f"{variant}: predictions and labels differ in length")
+        frames[variant] = frame
         out[variant] = report(frame.assign(y=y.loc[frame.index]), thresholds)
         used.append(path)
-    return {"data": "Vesta / IEEE-CIS (real, anonymised)", "split": "test", "models": out}, used
+    result = {
+        "data": "Vesta / IEEE-CIS (real, anonymised)",
+        "split": "test",
+        "headline_model": frozen["headline_model"],
+        "models": out,
+        "comparisons": compare_variants(frames, y),
+    }
+    return result, used
 
 
 def _labelled_test(sealed: Path) -> pd.DataFrame:

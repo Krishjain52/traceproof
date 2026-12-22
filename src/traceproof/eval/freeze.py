@@ -9,6 +9,7 @@ import pandas as pd
 
 from traceproof.agent import prompts
 from traceproof.eval.cases import ALERT_BUDGET, queue, threshold
+from traceproof.eval.vesta_report import compare_variants
 
 RESULTS = Path("results")
 CASES_PER_CLASS = 30
@@ -28,10 +29,14 @@ def main() -> None:
     text = json.dumps(
         [prompts.TOOL_AGENT, prompts.ONE_SHOT, prompts.REPAIR, prompts.TOOLS, prompts.SUBMIT]
     )
-    vesta = {}
+    vesta, precision, frames = {}, {}, {}
     for path in sorted(RESULTS.glob("vesta_validation_*.json")):
         r = json.loads(path.read_text())
         vesta[r["variant"]] = {b: v["threshold"] for b, v in r["budgets"].items()}
+        precision[r["variant"]] = r["average_precision"]
+        frames[r["variant"]] = pd.read_parquet(
+            f"data/vesta/scores_{r['variant']}_validation.parquet"
+        )
     if not vesta:
         raise SystemExit("Train the Vesta models first.")
     frozen = {
@@ -42,8 +47,14 @@ def main() -> None:
         "cases_per_class": CASES_PER_CLASS,
         "agent_model": MODEL,
         "prompt_sha256": hashlib.sha256(text.encode()).hexdigest(),
+        "headline_model": max(precision, key=precision.get),
         "vesta_thresholds": vesta,
     }
+    y = next(iter(frames.values())).y
+    comparisons = {"split": "validation", **compare_variants(frames, y)}
+    (RESULTS / "vesta_comparisons_validation.json").write_text(
+        json.dumps(comparisons, indent=2) + "\n"
+    )
     (RESULTS / "frozen.json").write_text(json.dumps(frozen, indent=2) + "\n")
     print(json.dumps(frozen, indent=2))
 

@@ -24,6 +24,41 @@ def day_bootstrap(frame: pd.DataFrame, threshold: float, rounds: int = 500, seed
     return {n: [float(a), float(b)] for n, a, b in zip(names, low, high, strict=True)}
 
 
+def paired_difference(t, y, new, old, rounds: int = 500, seed: int = 7) -> dict:
+    """Average precision of `new` minus `old`, resampling the same whole days for both."""
+    frame = pd.DataFrame({"d": np.asarray(t) // DAY, "y": np.asarray(y), "n": np.asarray(new),
+                          "o": np.asarray(old)})  # fmt: skip
+    days = [g[["y", "n", "o"]].to_numpy() for _, g in frame.groupby("d")]
+    rng, diffs = np.random.default_rng(seed), []
+    for _ in range(rounds):
+        a = np.concatenate([days[i] for i in rng.integers(0, len(days), len(days))])
+        diffs.append(average_precision(a[:, 0], a[:, 1]) - average_precision(a[:, 0], a[:, 2]))
+    point = average_precision(frame.y, frame.n) - average_precision(frame.y, frame.o)
+    return {
+        "difference": point,
+        "interval_95": [float(v) for v in np.percentile(diffs, [2.5, 97.5])],
+    }
+
+
+COMPARISONS = {
+    "graph_features": ("graph", "tabular"),
+    "graph_features_without_v": ("graph_no_v", "tabular_no_v"),
+    "v_columns": ("tabular", "tabular_no_v"),
+    "gnn_against_best_table_model": ("gnn", "tabular"),
+}
+
+
+def compare_variants(frames: dict[str, pd.DataFrame], y: pd.Series) -> dict:
+    """What each ingredient adds, for every pair of models that exists."""
+    out = {}
+    for name, (new, old) in COMPARISONS.items():
+        if new in frames and old in frames:
+            a, b = frames[new], frames[old].loc[frames[new].index]
+            out[name] = {"new": new, "old": old,
+                         **paired_difference(a.t, y.loc[a.index], a.score, b.score)}  # fmt: skip
+    return out
+
+
 def calibration(y, score, bins: int = 10) -> list[dict]:
     order = np.array_split(np.argsort(score, kind="stable"), bins)
     y, score = np.asarray(y), np.asarray(score)

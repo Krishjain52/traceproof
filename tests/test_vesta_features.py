@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from traceproof.eval.vesta_report import report
+from traceproof.eval.vesta_report import paired_difference, report
 from traceproof.features.vesta import CATEGORICAL, FREQUENCY, TabularEncoder, entity_features
 
 
@@ -79,3 +79,12 @@ def test_report_on_a_perfect_model():
     r = report(frame, {"0.05": 0.5})
     assert r["average_precision"] == 1 and r["budgets"]["0.05"]["recall"] == 1
     assert r["recall_by_value"] == 1 and r["interval_95"]["recall"] == [1, 1]
+
+
+def test_paired_difference_is_zero_for_equal_models_and_positive_for_a_better_one():
+    rng = np.random.default_rng(1)
+    y = (rng.random(3000) < 0.1).astype(int)
+    t, noise = np.arange(3000) * 600, rng.random(3000)
+    assert paired_difference(t, y, noise, noise, rounds=20)["interval_95"] == [0, 0]
+    better = paired_difference(t, y, noise + y, noise, rounds=50)
+    assert better["interval_95"][0] > 0

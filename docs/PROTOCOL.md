@@ -13,6 +13,10 @@ numbers are in `results/frozen.json`.
 - **Also reported:** 1%, 2% and 10% budgets, recall by money value, seen and unseen proxy
   customers, results by week, and calibration.
 - **Intervals:** 95%, from resampling whole days.
+- **Headline model:** the variant with the best validation average precision, named in
+  `results/frozen.json`.
+- **What each part adds:** paired differences in average precision for graph features, the `V`
+  columns and the graph network, resampling the same days for both models.
 - All model variants are scored, including the ones that lose.
 
 ## Investigation agent: IBM AMLworld data (synthetic)
