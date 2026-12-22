@@ -8,7 +8,7 @@ from traceproof.checker.check import Checker
 from traceproof.checker.note import filter_text
 
 MAX_TOOL_CALLS = 10
-MAX_TOOL_TURNS = 4
+MAX_TOOL_TURNS = 3
 RECOMMENDATIONS = ("escalate", "likely_legitimate", "needs_human")
 FIELDS = {
     "SUM_IN": ("currency", "start", "end", "value"),
@@ -82,7 +82,7 @@ class Run:
 
 
 def _alert_text(alert: dict) -> str:
-    shown = {k: alert[k] for k in ("account", "as_of", "score")}
+    shown = {k: alert[k] for k in ("account", "as_of", "score", "past_rate") if k in alert}
     return f"Alert: {json.dumps(shown, default=str)}. You can see data up to as_of only."
 
 

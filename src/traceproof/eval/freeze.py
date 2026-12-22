@@ -38,6 +38,7 @@ def main() -> None:
         "alert_budget": ALERT_BUDGET,
         "alert_threshold": threshold(),
         "detector_cutoff_for_condition_a": balanced_cutoff(alerts.y, alerts.score),
+        "past_rates": json.loads(Path("data/ibm/past_rates.json").read_text()),
         "cases_per_class": CASES_PER_CLASS,
         "agent_model": MODEL,
         "prompt_sha256": hashlib.sha256(text.encode()).hexdigest(),

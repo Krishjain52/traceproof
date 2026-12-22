@@ -110,7 +110,7 @@ def main() -> None:
         raise SystemExit("Already scored. A rerun needs --reason, and both runs are published.")
     result, used = PARTS[a.part](SEALED, json.loads((RESULTS / "frozen.json").read_text()))
     commit = subprocess.run(
-        ["git", "rev-parse", "HEAD"], capture_output=True, text=True
+        ["git", "rev-parse", "HEAD"], check=False, capture_output=True, text=True
     ).stdout.strip()
     entry = {
         "part": a.part, "run": run, "time": datetime.now(UTC).isoformat(timespec="seconds"),

@@ -1,0 +1,358 @@
+{
+  "data": "IBM AMLworld HI-Small (synthetic), validation alerts",
+  "versions": {
+    "v1": {
+      "note": "First version. 12 of the 30 cases used a slightly earlier prompt. Condition A's cutoff was fitted on alerts that include these cases.",
+      "cases": 30,
+      "verdicts": {
+        "always_escalate": {
+          "coverage": {
+            "hits": 30,
+            "n": 30,
+            "rate": 1.0,
+            "interval_95": [
+              0.8864866068260312,
+              1.0
+            ]
+          },
+          "correct_when_covered": {
+            "hits": 15,
+            "n": 30,
+            "rate": 0.5,
+            "interval_95": [
+              0.3315412564053377,
+              0.6684587435946623
+            ]
+          },
+          "correct_overall": {
+            "hits": 15,
+            "n": 30,
+            "rate": 0.5,
+            "interval_95": [
+              0.3315412564053377,
+              0.6684587435946623
+            ]
+          },
+          "laundering_escalated": {
+            "hits": 15,
+            "n": 15,
+            "rate": 1.0,
+            "interval_95": [
+              0.7961166989641515,
+              1.0
+            ]
+          },
+          "innocent_cleared": {
+            "hits": 0,
+            "n": 15,
+            "rate": 0.0,
+            "interval_95": [
+              0.0,
+              0.20388330103584862
+            ]
+          },
+          "innocent_escalated": {
+            "hits": 15,
+            "n": 15,
+            "rate": 1.0,
+            "interval_95": [
+              0.7961166989641515,
+              1.0
+            ]
+          }
+        },
+        "A_detector": {
+          "coverage": {
+            "hits": 30,
+            "n": 30,
+            "rate": 1.0,
+            "interval_95": [
+              0.8864866068260312,
+              1.0
+            ]
+          },
+          "correct_when_covered": {
+            "hits": 24,
+            "n": 30,
+            "rate": 0.8,
+            "interval_95": [
+              0.6269430358685175,
+              0.9049489282271013
+            ]
+          },
+          "correct_overall": {
+            "hits": 24,
+            "n": 30,
+            "rate": 0.8,
+            "interval_95": [
+              0.6269430358685175,
+              0.9049489282271013
+            ]
+          },
+          "laundering_escalated": {
+            "hits": 11,
+            "n": 15,
+            "rate": 0.7333333333333333,
+            "interval_95": [
+              0.48049565944019434,
+              0.8910254667430764
+            ]
+          },
+          "innocent_cleared": {
+            "hits": 13,
+            "n": 15,
+            "rate": 0.8666666666666667,
+            "interval_95": [
+              0.6211801716767764,
+              0.9626387408969346
+            ]
+          },
+          "innocent_escalated": {
+            "hits": 2,
+            "n": 15,
+            "rate": 0.13333333333333333,
+            "interval_95": [
+              0.03736125910306534,
+              0.3788198283232236
+            ]
+          }
+        },
+        "B_one_shot": {
+          "coverage": {
+            "hits": 27,
+            "n": 30,
+            "rate": 0.9,
+            "interval_95": [
+              0.7437891742081592,
+              0.9654001112526657
+            ]
+          },
+          "correct_when_covered": {
+            "hits": 18,
+            "n": 27,
+            "rate": 0.6666666666666666,
+            "interval_95": [
+              0.47824760507320085,
+              0.8135673850128436
+            ]
+          },
+          "correct_overall": {
+            "hits": 18,
+            "n": 30,
+            "rate": 0.6,
+            "interval_95": [
+              0.4232036025332248,
+              0.7540937188319814
+            ]
+          },
+          "laundering_escalated": {
+            "hits": 6,
+            "n": 15,
+            "rate": 0.4,
+            "interval_95": [
+              0.19824496141341572,
+              0.6425316987937539
+            ]
+          },
+          "innocent_cleared": {
+            "hits": 12,
+            "n": 15,
+            "rate": 0.8,
+            "interval_95": [
+              0.5481455128483065,
+              0.9295245065301844
+            ]
+          },
+          "innocent_escalated": {
+            "hits": 1,
+            "n": 15,
+            "rate": 0.06666666666666667,
+            "interval_95": [
+              0.011866895493268553,
+              0.2981652987378003
+            ]
+          }
+        },
+        "D_full_system": {
+          "coverage": {
+            "hits": 25,
+            "n": 30,
+            "rate": 0.8333333333333334,
+            "interval_95": [
+              0.6643564949358396,
+              0.9266345762815145
+            ]
+          },
+          "correct_when_covered": {
+            "hits": 15,
+            "n": 25,
+            "rate": 0.6,
+            "interval_95": [
+              0.40739457358967,
+              0.7659669762225203
+            ]
+          },
+          "correct_overall": {
+            "hits": 15,
+            "n": 30,
+            "rate": 0.5,
+            "interval_95": [
+              0.3315412564053377,
+              0.6684587435946623
+            ]
+          },
+          "laundering_escalated": {
+            "hits": 9,
+            "n": 15,
+            "rate": 0.6,
+            "interval_95": [
+              0.35746830120624595,
+              0.8017550385865843
+            ]
+          },
+          "innocent_cleared": {
+            "hits": 6,
+            "n": 15,
+            "rate": 0.4,
+            "interval_95": [
+              0.19824496141341572,
+              0.6425316987937539
+            ]
+          },
+          "innocent_escalated": {
+            "hits": 6,
+            "n": 15,
+            "rate": 0.4,
+            "interval_95": [
+              0.19824496141341572,
+              0.6425316987937539
+            ]
+          }
+        },
+        "D_before_checker": {
+          "coverage": {
+            "hits": 26,
+            "n": 30,
+            "rate": 0.8666666666666667,
+            "interval_95": [
+              0.7031867331796371,
+              0.9469034451594525
+            ]
+          },
+          "correct_when_covered": {
+            "hits": 15,
+            "n": 26,
+            "rate": 0.5769230769230769,
+            "interval_95": [
+              0.389486137465917,
+              0.7445555668634344
+            ]
+          },
+          "correct_overall": {
+            "hits": 15,
+            "n": 30,
+            "rate": 0.5,
+            "interval_95": [
+              0.3315412564053377,
+              0.6684587435946623
+            ]
+          },
+          "laundering_escalated": {
+            "hits": 9,
+            "n": 15,
+            "rate": 0.6,
+            "interval_95": [
+              0.35746830120624595,
+              0.8017550385865843
+            ]
+          },
+          "innocent_cleared": {
+            "hits": 6,
+            "n": 15,
+            "rate": 0.4,
+            "interval_95": [
+              0.19824496141341572,
+              0.6425316987937539
+            ]
+          },
+          "innocent_escalated": {
+            "hits": 6,
+            "n": 15,
+            "rate": 0.4,
+            "interval_95": [
+              0.19824496141341572,
+              0.6425316987937539
+            ]
+          }
+        }
+      },
+      "D_versus_A": {
+        "cases_both_decided": 25,
+        "helped": 3,
+        "hurt": 8,
+        "mcnemar_exact_p": 0.2265625,
+        "correct_overall_difference": -0.3,
+        "difference_interval_95": [
+          -0.5333333333333333,
+          -0.06666666666666667
+        ]
+      },
+      "D_versus_B": {
+        "cases_both_decided": 23,
+        "helped": 3,
+        "hurt": 3,
+        "mcnemar_exact_p": 1.0,
+        "correct_overall_difference": -0.1,
+        "difference_interval_95": [
+          -0.3,
+          0.1
+        ]
+      },
+      "unsupported_claims": {
+        "B": {
+          "hits": 4,
+          "n": 90,
+          "rate": 0.044444444444444446,
+          "interval_95": [
+            0.017417241852708737,
+            0.10876855032812233
+          ]
+        },
+        "D_before_checker": {
+          "hits": 7,
+          "n": 99,
+          "rate": 0.0707070707070707,
+          "interval_95": [
+            0.0346702302832347,
+            0.13881485078510195
+          ]
+        },
+        "D_after_checker": {
+          "hits": 1,
+          "n": 92,
+          "rate": 0.010869565217391304,
+          "interval_95": [
+            0.001921329040091714,
+            0.05902785613062519
+          ]
+        }
+      },
+      "cost": {
+        "B": {
+          "median_requests": 1.0,
+          "median_input_tokens": 6207.5,
+          "median_output_tokens": 577.5,
+          "median_model_seconds": 2.915,
+          "median_tool_calls": 0.0
+        },
+        "D": {
+          "median_requests": 4.0,
+          "median_input_tokens": 17865.0,
+          "median_output_tokens": 1238.5,
+          "median_model_seconds": 10.435,
+          "median_tool_calls": 9.0
+        }
+      }
+    }
+  }
+}

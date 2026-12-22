@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from traceproof.eval.cases import draw, queue, with_explanations
+from traceproof.eval.cases import add_past_rate, draw, queue, with_explanations
 
 
 def draw_test(scored: Path, model: Path, sealed: Path, out: Path, frozen: dict) -> int:
@@ -31,7 +31,7 @@ def draw_test(scored: Path, model: Path, sealed: Path, out: Path, frozen: dict) 
         for d, a in zip(pd.to_datetime(alerts.day).dt.date, alerts.account, strict=True)
     ]
     cases = draw(alerts.assign(y=y), y, frozen["cases_per_class"])
-    listed = with_explanations(cases, model, "T")
+    listed = add_past_rate(with_explanations(cases, model, "T"), frozen["past_rates"])
     key.write_text(json.dumps({c["case_id"]: int(v) for c, v in zip(listed, cases.y, strict=True)}))
     out.write_text(json.dumps(listed, indent=1))
     return len(listed)
@@ -42,7 +42,7 @@ def main() -> None:
     p.add_argument("--sealed", type=Path, default=Path.home() / "traceproof-sealed/ibm")
     a = p.parse_args()
     if subprocess.run(
-        ["git", "rev-parse", "-q", "--verify", "freeze-v1"], capture_output=True
+        ["git", "rev-parse", "-q", "--verify", "freeze-v1"], check=False, capture_output=True
     ).returncode:
         raise SystemExit("Freeze the protocol first (tag freeze-v1).")
     n = draw_test(

@@ -59,6 +59,26 @@ def with_explanations(cases: pd.DataFrame, model_path: Path, prefix: str) -> lis
     return out
 
 
+def past_rates(alerts: pd.DataFrame, bands: int = 5) -> list[dict]:
+    """How often validation alerts in each score band were laundering. Frozen before the test."""
+    order = np.array_split(alerts.sort_values("score").index.to_numpy(), bands)
+    out, floor = [], 0.0
+    for i, idx in enumerate(order):
+        part = alerts.loc[idx]
+        top = 1.0 if i == bands - 1 else round(float(part.score.max()), 4)
+        out.append({"from": floor, "to": top, "rate": round(float(part.y.mean()), 2)})
+        floor = top
+    return out
+
+
+def add_past_rate(cases: list[dict], rates: list[dict]) -> list[dict]:
+    def text(score):
+        band = next(r for r in rates if score <= r["to"])
+        return f"{band['rate']:.0%} of past alerts scoring {band['from']} to {band['to']} were laundering"
+
+    return [c | {"past_rate": text(c["score"])} for c in cases]
+
+
 def threshold() -> float:
     report = json.loads(Path("results/ibm_detector_validation.json").read_text())
     return report["budgets"][ALERT_BUDGET]["threshold"]
@@ -84,6 +104,17 @@ def main() -> None:
     Path("data/ibm/validation_cases.json").write_text(json.dumps(listed, indent=1))
     labels = {c["case_id"]: int(y) for c, y in zip(listed, cases.y, strict=True)}
     Path("data/ibm/validation_labels.json").write_text(json.dumps(labels))
+    # A second, separate draw checks prompt changes on cases that did not inspire them.
+    unused = alerts[~alerts.account.isin(cases.account)].reset_index(drop=True)
+    fresh = draw(unused, unused.y, per_class=10, seed=SEED + 1)
+    rest = unused[~unused.account.isin(fresh.account)]
+    rates = past_rates(rest.reset_index(drop=True))
+    Path("data/ibm/past_rates.json").write_text(json.dumps(rates))
+    listed_b = add_past_rate(with_explanations(fresh, Path("data/ibm/detector.json"), "W"), rates)
+    Path("data/ibm/validation2_cases.json").write_text(json.dumps(listed_b, indent=1))
+    labels = {c["case_id"]: int(y) for c, y in zip(listed_b, fresh.y, strict=True)}
+    Path("data/ibm/validation2_labels.json").write_text(json.dumps(labels))
+    print(len(listed_b), "fresh cases;", rates)
     print(len(alerts), "alerts,", int(alerts.y.sum()), "laundering; drew", len(listed), "cases")
 
 
