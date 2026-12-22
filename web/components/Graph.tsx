@@ -30,7 +30,7 @@ const label = (e: Edge) =>
 export default function Graph({ account, edges, lit = [], gap = 190 }: { account: string; edges: Edge[]; lit?: string[]; gap?: number }) {
   const { at, width, height } = layout(account, edges, gap);
   const on = new Set(lit), nodes = new Set(lit.flatMap((k) => k.split(">")));
-  const crowded = edges.length > 8;
+  const crowded = edges.length > 8, few = lit.length <= 3; // labels overlap when many lines meet
   return (
     <svg className="flow" viewBox={`0 0 ${width} ${height}`} style={{ minWidth: Math.min(width, 620), maxWidth: width * 1.25 }} role="img"
       aria-label={`Money flow: accounts that paid ${account} on the left, accounts it paid on the right.`}>
@@ -48,7 +48,7 @@ export default function Graph({ account, edges, lit = [], gap = 190 }: { account
         return (
           <g key={k} className={`edge ${hot ? "on" : ""} ${faded ? "off" : ""}`}>
             <path markerEnd={`url(#a-${hot ? "on" : "idle"})`} d={`M${x1} ${y1} C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`} />
-            {(!crowded || hot) && dir > 0 && <text x={mid} y={(y1 + y2) / 2 - 7} textAnchor="middle">{label(e)}</text>}
+            {(!crowded || (hot && few)) && dir > 0 && <text x={mid} y={(y1 + y2) / 2 - 7} textAnchor="middle">{label(e)}</text>}
           </g>
         );
       })}
