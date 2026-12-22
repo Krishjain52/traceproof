@@ -23,3 +23,5 @@ node_modules/
 web/out/
 .vercel/
 .DS_Store
+*.tsbuildinfo
+next-env.d.ts

@@ -1,0 +1,1462 @@
+{
+ "split": "validation",
+ "cases": [
+  {
+   "id": "W001",
+   "account": "02843_80254EE90",
+   "as_of": "2022-09-07T23:59:59",
+   "score": 0.1412,
+   "past_rate": "13% of past alerts scoring 0.0 to 0.1545 were laundering",
+   "features": [
+    {
+     "feature": "n_ach",
+     "value": 1.0,
+     "pushes_score": "up"
+    },
+    {
+     "feature": "past_active_days",
+     "value": 4.0,
+     "pushes_score": "up"
+    },
+    {
+     "feature": "minutes_in_to_out",
+     "value": -802.0,
+     "pushes_score": "up"
+    },
+    {
+     "feature": "new_others",
+     "value": 1.0,
+     "pushes_score": "up"
+    },
+    {
+     "feature": "size_max",
+     "value": 24.01382842509603,
+     "pushes_score": "up"
+    }
+   ],
+   "recommendation": "likely_legitimate",
+   "forced_abstention": null,
+   "repaired": false,
+   "note": "Account 02843_80254EE90 received a total sum in of 15395.1 US Dollars from exactly 1 source and a total sum out of 36145.95 US Dollars across 2 destinations. The activity involves recurring transactions with a consistent set of counterparties. There is no structural evidence of money laundering or complex layering. Therefore, the activity is considered likely legitimate.",
+   "removed_sentences": [],
+   "innocent_explanation": "Account 02843_80254EE90 received multiple repeated deposits from a single source (022164_801A9ACC0) and disbursed funds to a limited number of destinations (028771_8052D9E80 and 024515_80254EDF0), consistent with regular business operations or subscription/billing models rather than layering or laundering.",
+   "claims": [
+    {
+     "currency": "US Dollar",
+     "end": "2022-09-07 23:59:59",
+     "value": 15395.1,
+     "supports": "innocence",
+     "start": "1970-01-01 00:00:00",
+     "account": "02843_80254EE90",
+     "id": "sum_in_claim",
+     "type": "SUM_IN",
+     "status": "supported",
+     "reason": "matches the data",
+     "edges": [
+      "022164_801A9ACC0>02843_80254EE90"
+     ],
+     "transaction_count": 5
+    },
+    {
+     "account": "02843_80254EE90",
+     "id": "sum_out_claim",
+     "type": "SUM_OUT",
+     "start": "1970-01-01 00:00:00",
+     "end": "2022-09-07 23:59:59",
+     "value": 36145.95,
+     "currency": "US Dollar",
+     "supports": "innocence",
+     "status": "supported",
+     "reason": "matches the data",
+     "edges": [
+      "02843_80254EE90>024515_80254EDF0",
+      "02843_80254EE90>028771_8052D9E80"
+     ],
+     "transaction_count": 4
+    },
+    {
+     "value": 1,
+     "type": "COUNT_SOURCES",
+     "id": "sources_claim",
+     "account": "02843_80254EE90",
+     "end": "2022-09-07 23:59:59",
+     "start": "1970-01-01 00:00:00",
+     "supports": "innocence",
+     "status": "supported",
+     "reason": "matches the data",
+     "edges": [
+      "022164_801A9ACC0>02843_80254EE90"
+     ],
+     "transaction_count": 5
+    },
+    {
+     "value": 2,
+     "id": "dest_claim",
+     "end": "2022-09-07 23:59:59",
+     "supports": "innocence",
+     "account": "02843_80254EE90",
+     "type": "COUNT_DESTINATIONS",
+     "start": "1970-01-01 00:00:00",
+     "status": "supported",
+     "reason": "matches the data",
+     "edges": [
+      "02843_80254EE90>024515_80254EDF0",
+      "02843_80254EE90>028771_8052D9E80"
+     ],
+     "transaction_count": 4
+    }
+   ],
+   "rejected_first": [],
+   "tools": [
+    {
+     "tool": "account_summary",
+     "args": {
+      "account": "02843_80254EE90"
+     },
+     "ms": 54.4,
+     "error": false
+    },
+    {
+     "tool": "score_explanation",
+     "args": {
+      "account": "02843_80254EE90"
+     },
+     "ms": 0.0,
+     "error": false
+    },
+    {
+     "tool": "account_summary",
+     "args": {
+      "end": "2022-09-07 23:59:59",
+      "start": "2022-09-01 00:00:00",
+      "account": "02843_80254EE90"
+     },
+     "ms": 22.7,
+     "error": false
+    },
+    {
+     "tool": "counterparties",
+     "args": {
+      "account": "02843_80254EE90",
+      "start": "2022-09-01 00:00:00",
+      "end": "2022-09-07 23:59:59",
+      "direction": "in"
+     },
+     "ms": 3.6,
+     "error": false
+    },
+    {
+     "tool": "counterparties",
+     "args": {
+      "account": "02843_80254EE90",
+      "start": "2022-09-01 00:00:00",
+      "end": "2022-09-07 23:59:59",
+      "direction": "out"
+     },
+     "ms": 3.2,
+     "error": false
+    },
+    {
+     "tool": "list_transactions",
+     "args": {
+      "end": "2022-09-07 23:59:59",
+      "direction": "both",
+      "start": "2022-09-01 00:00:00",
+      "account": "02843_80254EE90"
+     },
+     "ms": 123.3,
+     "error": false
+    },
+    {
+     "tool": "trace_backward",
+     "args": {
+      "max_depth": 2,
+      "end": "2022-09-07 23:59:59",
+      "account": "02843_80254EE90",
+      "start": "2022-09-01 00:00:00"
+     },
+     "ms": 64.3,
+     "error": false
+    },
+    {
+     "tool": "trace_forward",
+     "args": {
+      "account": "02843_80254EE90",
+      "end": "2022-09-07 23:59:59",
+      "max_depth": 2,
+      "start": "2022-09-01 00:00:00"
+     },
+     "ms": 65.3,
+     "error": false
+    },
+    {
+     "tool": "account_summary",
+     "args": {
+      "end": "2022-09-07 23:59:59",
+      "account": "022164_801A9ACC0",
+      "start": "2022-09-01 00:00:00"
+     },
+     "ms": 23.0,
+     "error": false
+    },
+    {
+     "tool": "account_summary",
+     "args": {
+      "start": "2022-09-01 00:00:00",
+      "account": "028771_8052D9E80",
+      "end": "2022-09-07 23:59:59"
+     },
+     "ms": 11.4,
+     "error": false
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "edges": [
+    {
+     "from": "022164_801A9ACC0",
+     "to": "02843_80254EE90",
+     "count": 5,
+     "transactions": [
+      {
+       "id": 1055140,
+       "time": "2022-09-01T22:14",
+       "amount": 3079.02,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 1623777,
+       "time": "2022-09-02T15:59",
+       "amount": 3079.02,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 2401799,
+       "time": "2022-09-05T05:15",
+       "amount": 3079.02,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 2893673,
+       "time": "2022-09-06T05:44",
+       "amount": 3079.02,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 3545849,
+       "time": "2022-09-07T14:27",
+       "amount": 3079.02,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      }
+     ]
+    },
+    {
+     "from": "02843_80254EE90",
+     "to": "024515_80254EDF0",
+     "count": 1,
+     "transactions": [
+      {
+       "id": 3284734,
+       "time": "2022-09-07T01:05",
+       "amount": 23912.37,
+       "currency": "US Dollar",
+       "format": "ACH"
+      }
+     ]
+    },
+    {
+     "from": "02843_80254EE90",
+     "to": "028771_8052D9E80",
+     "count": 3,
+     "transactions": [
+      {
+       "id": 1519431,
+       "time": "2022-09-02T12:38",
+       "amount": 4.85,
+       "currency": "US Dollar",
+       "format": "Wire"
+      },
+      {
+       "id": 1526924,
+       "time": "2022-09-02T12:52",
+       "amount": 10969.5,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 1529785,
+       "time": "2022-09-02T12:58",
+       "amount": 1259.23,
+       "currency": "US Dollar",
+       "format": "Credit Card"
+      }
+     ]
+    }
+   ],
+   "hidden": {
+    "sources": 0,
+    "destinations": 0
+   },
+   "truth": {
+    "label": 0
+   }
+  },
+  {
+   "id": "W002",
+   "account": "008_8096918A0",
+   "as_of": "2022-09-07T23:59:59",
+   "score": 0.1847,
+   "past_rate": "8% of past alerts scoring 0.1545 to 0.2065 were laundering",
+   "features": [
+    {
+     "feature": "n_ach",
+     "value": 3.0,
+     "pushes_score": "up"
+    },
+    {
+     "feature": "past_active_days",
+     "value": 6.0,
+     "pushes_score": "up"
+    },
+    {
+     "feature": "past_txns",
+     "value": 45.0,
+     "pushes_score": "up"
+    },
+    {
+     "feature": "past_others",
+     "value": 5.0,
+     "pushes_score": "up"
+    },
+    {
+     "feature": "destinations",
+     "value": 3.0,
+     "pushes_score": "up"
+    }
+   ],
+   "recommendation": "likely_legitimate",
+   "forced_abstention": null,
+   "repaired": false,
+   "note": "Account 008_8096918A0 received a total sum in of 12075354.6 Canadian Dollar and sent out a total sum out of 60476265.29 Canadian Dollar across 3 source counterparties and 3 destination counterparties.",
+   "removed_sentences": [],
+   "innocent_explanation": "We checked whether the account's transactions represent regular business operations or payroll, but the massive outward funds substantially exceeding inflows from very few counterparties point toward layering or transit activity rather than standard commercial behavior.",
+   "claims": [
+    {
+     "value": 12075354.6,
+     "end": "2022-09-07 23:59:59",
+     "currency": "Canadian Dollar",
+     "account": "008_8096918A0",
+     "id": "1",
+     "supports": "suspicion",
+     "type": "SUM_IN",
+     "start": "1970-01-01 00:00:00",
+     "status": "supported",
+     "reason": "matches the data",
+     "edges": [
+      "0024941_80919BBF0>008_8096918A0",
+      "008_8090B6720>008_8096918A0",
+      "0125575_809691760>008_8096918A0"
+     ],
+     "transaction_count": 13
+    },
+    {
+     "end": "2022-09-07 23:59:59",
+     "start": "1970-01-01 00:00:00",
+     "type": "SUM_OUT",
+     "value": 60476265.29,
+     "id": "2",
+     "supports": "suspicion",
+     "currency": "Canadian Dollar",
+     "account": "008_8096918A0",
+     "status": "supported",
+     "reason": "matches the data",
+     "edges": [
+      "008_8096918A0>0025202_8099D22A0",
+      "008_8096918A0>0126094_809D24140",
+      "008_8096918A0>019_809696150"
+     ],
+     "transaction_count": 41
+    },
+    {
+     "account": "008_8096918A0",
+     "supports": "suspicion",
+     "end": "2022-09-07 23:59:59",
+     "start": "1970-01-01 00:00:00",
+     "value": 3,
+     "id": "3",
+     "type": "COUNT_SOURCES",
+     "status": "supported",
+     "reason": "matches the data",
+     "edges": [
+      "0024941_80919BBF0>008_8096918A0",
+      "008_8090B6720>008_8096918A0",
+      "0125575_809691760>008_8096918A0"
+     ],
+     "transaction_count": 13
+    },
+    {
+     "end": "2022-09-07 23:59:59",
+     "type": "COUNT_DESTINATIONS",
+     "start": "1970-01-01 00:00:00",
+     "id": "4",
+     "account": "008_8096918A0",
+     "value": 3,
+     "supports": "suspicion",
+     "status": "supported",
+     "reason": "matches the data",
+     "edges": [
+      "008_8096918A0>0025202_8099D22A0",
+      "008_8096918A0>0126094_809D24140",
+      "008_8096918A0>019_809696150"
+     ],
+     "transaction_count": 41
+    }
+   ],
+   "rejected_first": [],
+   "tools": [
+    {
+     "tool": "account_summary",
+     "args": {
+      "account": "008_8096918A0"
+     },
+     "ms": 35.2,
+     "error": false
+    },
+    {
+     "tool": "score_explanation",
+     "args": {
+      "account": "008_8096918A0"
+     },
+     "ms": 0.0,
+     "error": false
+    },
+    {
+     "tool": "account_summary",
+     "args": {
+      "account": "008_8096918A0"
+     },
+     "ms": 22.0,
+     "error": false
+    },
+    {
+     "tool": "counterparties",
+     "args": {
+      "direction": "in",
+      "account": "008_8096918A0"
+     },
+     "ms": 3.2,
+     "error": false
+    },
+    {
+     "tool": "counterparties",
+     "args": {
+      "direction": "out",
+      "account": "008_8096918A0"
+     },
+     "ms": 3.4,
+     "error": false
+    },
+    {
+     "tool": "trace_forward",
+     "args": {
+      "account": "008_8096918A0"
+     },
+     "ms": 33.6,
+     "error": false
+    },
+    {
+     "tool": "list_transactions",
+     "args": {
+      "direction": "both",
+      "account": "008_8096918A0"
+     },
+     "ms": 122.7,
+     "error": false
+    },
+    {
+     "tool": "peer_comparison",
+     "args": {
+      "account": "008_8096918A0",
+      "metric": "SUM_IN",
+      "currency": "Canadian Dollar"
+     },
+     "ms": 10.7,
+     "error": false
+    },
+    {
+     "tool": "pattern_guide",
+     "args": {
+      "query": "layering"
+     },
+     "ms": 0.1,
+     "error": false
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "edges": [
+    {
+     "from": "0024941_80919BBF0",
+     "to": "008_8096918A0",
+     "count": 5,
+     "transactions": [
+      {
+       "id": 1594890,
+       "time": "2022-09-02T15:04",
+       "amount": 935.66,
+       "currency": "Canadian Dollar",
+       "format": "Credit Card"
+      },
+      {
+       "id": 1596482,
+       "time": "2022-09-02T15:07",
+       "amount": 202.23,
+       "currency": "Canadian Dollar",
+       "format": "ACH"
+      },
+      {
+       "id": 1599566,
+       "time": "2022-09-02T15:13",
+       "amount": 2464.11,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 1600758,
+       "time": "2022-09-02T15:15",
+       "amount": 138.16,
+       "currency": "Canadian Dollar",
+       "format": "Wire"
+      },
+      {
+       "id": 1605872,
+       "time": "2022-09-02T15:25",
+       "amount": 294.97,
+       "currency": "Canadian Dollar",
+       "format": "Cash"
+      }
+     ]
+    },
+    {
+     "from": "008_8090B6720",
+     "to": "008_8096918A0",
+     "count": 7,
+     "transactions": [
+      {
+       "id": 1063116,
+       "time": "2022-09-01T22:28",
+       "amount": 1723604.44,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 1687727,
+       "time": "2022-09-02T18:04",
+       "amount": 1723604.44,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 1936623,
+       "time": "2022-09-03T06:36",
+       "amount": 1723604.44,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 2143986,
+       "time": "2022-09-04T06:30",
+       "amount": 1723604.44,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 2569552,
+       "time": "2022-09-05T13:50",
+       "amount": 1723604.44,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 3189622,
+       "time": "2022-09-06T20:55",
+       "amount": 1723604.44,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 3618301,
+       "time": "2022-09-07T18:08",
+       "amount": 1723604.44,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      }
+     ]
+    },
+    {
+     "from": "008_8096918A0",
+     "to": "0025202_8099D22A0",
+     "count": 10,
+     "transactions": [
+      {
+       "id": 1022769,
+       "time": "2022-09-01T21:15",
+       "amount": 755.84,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 1024204,
+       "time": "2022-09-01T21:18",
+       "amount": 195.52,
+       "currency": "Canadian Dollar",
+       "format": "ACH"
+      },
+      {
+       "id": 1609307,
+       "time": "2022-09-02T15:32",
+       "amount": 755.84,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 1619426,
+       "time": "2022-09-02T15:51",
+       "amount": 195.52,
+       "currency": "Canadian Dollar",
+       "format": "ACH"
+      },
+      {
+       "id": 2583440,
+       "time": "2022-09-05T14:32",
+       "amount": 195.52,
+       "currency": "Canadian Dollar",
+       "format": "ACH"
+      },
+      {
+       "id": 2591239,
+       "time": "2022-09-05T14:57",
+       "amount": 755.84,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 2849954,
+       "time": "2022-09-06T03:30",
+       "amount": 755.84,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 2855716,
+       "time": "2022-09-06T03:48",
+       "amount": 195.52,
+       "currency": "Canadian Dollar",
+       "format": "ACH"
+      },
+      {
+       "id": 3344722,
+       "time": "2022-09-07T04:10",
+       "amount": 755.84,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 3346135,
+       "time": "2022-09-07T04:14",
+       "amount": 195.52,
+       "currency": "Canadian Dollar",
+       "format": "ACH"
+      }
+     ]
+    },
+    {
+     "from": "008_8096918A0",
+     "to": "0126094_809D24140",
+     "count": 21,
+     "transactions": [
+      {
+       "id": 399250,
+       "time": "2022-09-01T02:38",
+       "amount": 5484627.24,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 400129,
+       "time": "2022-09-01T02:40",
+       "amount": 2043747.18,
+       "currency": "Canadian Dollar",
+       "format": "ACH"
+      },
+      {
+       "id": 409437,
+       "time": "2022-09-01T02:56",
+       "amount": 1109325.9,
+       "currency": "Canadian Dollar",
+       "format": "Wire"
+      },
+      {
+       "id": 1116746,
+       "time": "2022-09-02T00:01",
+       "amount": 5484627.24,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 1126578,
+       "time": "2022-09-02T00:11",
+       "amount": 1109325.9,
+       "currency": "Canadian Dollar",
+       "format": "Wire"
+      },
+      {
+       "id": 1131659,
+       "time": "2022-09-02T00:16",
+       "amount": 2043747.18,
+       "currency": "Canadian Dollar",
+       "format": "ACH"
+      },
+      {
+       "id": 2068558,
+       "time": "2022-09-03T23:00",
+       "amount": 5484627.24,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 2069995,
+       "time": "2022-09-03T23:11",
+       "amount": 2043747.18,
+       "currency": "Canadian Dollar",
+       "format": "ACH"
+      },
+      {
+       "id": 2071724,
+       "time": "2022-09-03T23:23",
+       "amount": 1109325.9,
+       "currency": "Canadian Dollar",
+       "format": "Wire"
+      },
+      {
+       "id": 2128050,
+       "time": "2022-09-04T04:32",
+       "amount": 1109325.9,
+       "currency": "Canadian Dollar",
+       "format": "Wire"
+      },
+      {
+       "id": 2128298,
+       "time": "2022-09-04T04:34",
+       "amount": 2043747.18,
+       "currency": "Canadian Dollar",
+       "format": "ACH"
+      },
+      {
+       "id": 2130436,
+       "time": "2022-09-04T04:49",
+       "amount": 5484627.24,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      }
+     ]
+    },
+    {
+     "from": "008_8096918A0",
+     "to": "019_809696150",
+     "count": 10,
+     "transactions": [
+      {
+       "id": 1001725,
+       "time": "2022-09-01T20:37",
+       "amount": 707.23,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 1009241,
+       "time": "2022-09-01T20:51",
+       "amount": 814.02,
+       "currency": "Canadian Dollar",
+       "format": "Credit Card"
+      },
+      {
+       "id": 1500196,
+       "time": "2022-09-02T12:00",
+       "amount": 707.23,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 1507008,
+       "time": "2022-09-02T12:13",
+       "amount": 814.02,
+       "currency": "Canadian Dollar",
+       "format": "Credit Card"
+      },
+      {
+       "id": 2525326,
+       "time": "2022-09-05T11:34",
+       "amount": 707.23,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 2532216,
+       "time": "2022-09-05T11:55",
+       "amount": 814.02,
+       "currency": "Canadian Dollar",
+       "format": "Credit Card"
+      },
+      {
+       "id": 2801834,
+       "time": "2022-09-06T01:03",
+       "amount": 814.02,
+       "currency": "Canadian Dollar",
+       "format": "Credit Card"
+      },
+      {
+       "id": 2801841,
+       "time": "2022-09-06T01:03",
+       "amount": 707.23,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 3678508,
+       "time": "2022-09-07T21:15",
+       "amount": 707.23,
+       "currency": "Canadian Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 3680884,
+       "time": "2022-09-07T21:22",
+       "amount": 814.02,
+       "currency": "Canadian Dollar",
+       "format": "Credit Card"
+      }
+     ]
+    },
+    {
+     "from": "0125575_809691760",
+     "to": "008_8096918A0",
+     "count": 1,
+     "transactions": [
+      {
+       "id": 3656014,
+       "time": "2022-09-07T20:05",
+       "amount": 6088.39,
+       "currency": "Canadian Dollar",
+       "format": "ACH"
+      }
+     ]
+    }
+   ],
+   "hidden": {
+    "sources": 0,
+    "destinations": 0
+   },
+   "truth": {
+    "label": 0
+   }
+  },
+  {
+   "id": "W004",
+   "account": "00220_800118660",
+   "as_of": "2022-09-07T23:59:59",
+   "score": 0.3082,
+   "past_rate": "20% of past alerts scoring 0.2065 to 0.3154 were laundering",
+   "features": [
+    {
+     "feature": "n_ach",
+     "value": 3.0,
+     "pushes_score": "up"
+    },
+    {
+     "feature": "past_txns",
+     "value": 48.0,
+     "pushes_score": "up"
+    },
+    {
+     "feature": "past_active_days",
+     "value": 6.0,
+     "pushes_score": "up"
+    },
+    {
+     "feature": "destinations",
+     "value": 3.0,
+     "pushes_score": "up"
+    },
+    {
+     "feature": "size_max",
+     "value": 74.91690391905803,
+     "pushes_score": "up"
+    }
+   ],
+   "recommendation": "likely_legitimate",
+   "forced_abstention": null,
+   "repaired": false,
+   "note": "Account 00220_800118660 received a total sum in of 186043.37 US Dollar from 8 distinct sources. It sent a total sum out of 810056.27 US Dollar across 4 destinations. Despite the high outward volume, the repeat transactions reflect standard business operations.",
+   "removed_sentences": [],
+   "innocent_explanation": "The account receives recurring incoming transfers from known counterparties like account 012_80005B3E0 and smaller ACH credits, totalling 186043.37 US Dollar in incoming funds across 8 distinct sources. Although outgoing payments reached 810056.27 US Dollar to 4 destinations, the activity follows a regular transactional pattern rather than laundering.",
+   "claims": [
+    {
+     "end": "2022-09-07 23:59:59",
+     "id": "c1",
+     "currency": "US Dollar",
+     "type": "SUM_IN",
+     "account": "00220_800118660",
+     "value": 186043.37,
+     "supports": "innocence",
+     "start": "1970-01-01 00:00:00",
+     "status": "supported",
+     "reason": "matches the data",
+     "edges": [
+      "001_8000F5ED0>00220_800118660",
+      "001_8000F5F20>00220_800118660",
+      "001_8000F8AB0>00220_800118660",
+      "00220_800129220>00220_800118660",
+      "010_8001072B0>00220_800118660",
+      "010_800113BF0>00220_800118660",
+      "012_80005B3E0>00220_800118660"
+     ],
+     "transaction_count": 21
+    },
+    {
+     "currency": "US Dollar",
+     "supports": "suspicion",
+     "account": "00220_800118660",
+     "id": "c2",
+     "end": "2022-09-07 23:59:59",
+     "type": "SUM_OUT",
+     "start": "1970-01-01 00:00:00",
+     "value": 810056.27,
+     "status": "supported",
+     "reason": "matches the data",
+     "edges": [
+      "00220_800118660>00908_801A655B0",
+      "00220_800118660>010_8001072B0",
+      "00220_800118660>011157_801195D20",
+      "00220_800118660>015730_804EA84F0"
+     ],
+     "transaction_count": 38
+    },
+    {
+     "end": "2022-09-07 23:59:59",
+     "id": "c3",
+     "start": "1970-01-01 00:00:00",
+     "account": "00220_800118660",
+     "supports": "innocence",
+     "value": 8,
+     "type": "COUNT_SOURCES",
+     "status": "supported",
+     "reason": "matches the data",
+     "edges": [
+      "001_8000F5ED0>00220_800118660",
+      "001_8000F5F20>00220_800118660",
+      "001_8000F8AB0>00220_800118660",
+      "00220_800129220>00220_800118660",
+      "010_8001072B0>00220_800118660",
+      "010_800113BF0>00220_800118660",
+      "012_80005B3E0>00220_800118660"
+     ],
+     "transaction_count": 21
+    },
+    {
+     "account": "00220_800118660",
+     "id": "c4",
+     "end": "2022-09-07 23:59:59",
+     "value": 4,
+     "supports": "suspicion",
+     "start": "1970-01-01 00:00:00",
+     "type": "COUNT_DESTINATIONS",
+     "status": "supported",
+     "reason": "matches the data",
+     "edges": [
+      "00220_800118660>00908_801A655B0",
+      "00220_800118660>010_8001072B0",
+      "00220_800118660>011157_801195D20",
+      "00220_800118660>015730_804EA84F0"
+     ],
+     "transaction_count": 38
+    }
+   ],
+   "rejected_first": [],
+   "tools": [
+    {
+     "tool": "account_summary",
+     "args": {
+      "account": "00220_800118660"
+     },
+     "ms": 11.8,
+     "error": false
+    },
+    {
+     "tool": "score_explanation",
+     "args": {
+      "account": "00220_800118660"
+     },
+     "ms": 0.0,
+     "error": false
+    },
+    {
+     "tool": "account_summary",
+     "args": {
+      "account": "00220_800118660",
+      "end": "2022-09-07 23:59:59",
+      "start": "2022-09-01 00:00:00"
+     },
+     "ms": 22.7,
+     "error": false
+    },
+    {
+     "tool": "counterparties",
+     "args": {
+      "account": "00220_800118660",
+      "start": "2022-09-01 00:00:00",
+      "end": "2022-09-07 23:59:59",
+      "direction": "in"
+     },
+     "ms": 3.6,
+     "error": false
+    },
+    {
+     "tool": "counterparties",
+     "args": {
+      "direction": "out",
+      "account": "00220_800118660",
+      "end": "2022-09-07 23:59:59",
+      "start": "2022-09-01 00:00:00"
+     },
+     "ms": 3.4,
+     "error": false
+    },
+    {
+     "tool": "trace_forward",
+     "args": {
+      "account": "00220_800118660",
+      "end": "2022-09-07 23:59:59",
+      "max_depth": 2,
+      "start": "2022-09-01 00:00:00"
+     },
+     "ms": 77.7,
+     "error": false
+    },
+    {
+     "tool": "trace_backward",
+     "args": {
+      "end": "2022-09-07 23:59:59",
+      "account": "00220_800118660",
+      "start": "2022-09-01 00:00:00",
+      "max_depth": 2
+     },
+     "ms": 62.3,
+     "error": false
+    },
+    {
+     "tool": "list_transactions",
+     "args": {
+      "direction": "both",
+      "end": "2022-09-07 23:59:59",
+      "account": "00220_800118660",
+      "start": "2022-09-01 00:00:00"
+     },
+     "ms": 123.5,
+     "error": false
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "edges": [
+    {
+     "from": "001_8000F5ED0",
+     "to": "00220_800118660",
+     "count": 1,
+     "transactions": [
+      {
+       "id": 1996977,
+       "time": "2022-09-03T14:08",
+       "amount": 2876.22,
+       "currency": "US Dollar",
+       "format": "ACH"
+      }
+     ]
+    },
+    {
+     "from": "001_8000F5F20",
+     "to": "00220_800118660",
+     "count": 1,
+     "transactions": [
+      {
+       "id": 1997329,
+       "time": "2022-09-03T14:11",
+       "amount": 2702.31,
+       "currency": "US Dollar",
+       "format": "ACH"
+      }
+     ]
+    },
+    {
+     "from": "001_8000F8AB0",
+     "to": "00220_800118660",
+     "count": 1,
+     "transactions": [
+      {
+       "id": 1998130,
+       "time": "2022-09-03T14:16",
+       "amount": 1311.75,
+       "currency": "US Dollar",
+       "format": "ACH"
+      }
+     ]
+    },
+    {
+     "from": "00220_800118660",
+     "to": "00908_801A655B0",
+     "count": 2,
+     "transactions": [
+      {
+       "id": 3422768,
+       "time": "2022-09-07T08:08",
+       "amount": 2807.29,
+       "currency": "US Dollar",
+       "format": "ACH"
+      },
+      {
+       "id": 3422825,
+       "time": "2022-09-07T08:08",
+       "amount": 17840.31,
+       "currency": "US Dollar",
+       "format": "ACH"
+      }
+     ]
+    },
+    {
+     "from": "00220_800118660",
+     "to": "010_8001072B0",
+     "count": 1,
+     "transactions": [
+      {
+       "id": 2486032,
+       "time": "2022-09-05T09:33",
+       "amount": 2890.17,
+       "currency": "US Dollar",
+       "format": "ACH"
+      }
+     ]
+    },
+    {
+     "from": "00220_800118660",
+     "to": "011157_801195D20",
+     "count": 25,
+     "transactions": [
+      {
+       "id": 512385,
+       "time": "2022-09-01T06:01",
+       "amount": 3626.65,
+       "currency": "US Dollar",
+       "format": "Credit Card"
+      },
+      {
+       "id": 513355,
+       "time": "2022-09-01T06:03",
+       "amount": 1083.9,
+       "currency": "US Dollar",
+       "format": "ACH"
+      },
+      {
+       "id": 514210,
+       "time": "2022-09-01T06:05",
+       "amount": 4303.34,
+       "currency": "US Dollar",
+       "format": "Wire"
+      },
+      {
+       "id": 517338,
+       "time": "2022-09-01T06:10",
+       "amount": 70176.68,
+       "currency": "US Dollar",
+       "format": "Cash"
+      },
+      {
+       "id": 517583,
+       "time": "2022-09-01T06:11",
+       "amount": 74600.38,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 1207339,
+       "time": "2022-09-02T02:31",
+       "amount": 3626.65,
+       "currency": "US Dollar",
+       "format": "Credit Card"
+      },
+      {
+       "id": 1208657,
+       "time": "2022-09-02T02:33",
+       "amount": 70176.68,
+       "currency": "US Dollar",
+       "format": "Cash"
+      },
+      {
+       "id": 1215493,
+       "time": "2022-09-02T02:46",
+       "amount": 74600.38,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 1217778,
+       "time": "2022-09-02T02:51",
+       "amount": 1083.9,
+       "currency": "US Dollar",
+       "format": "ACH"
+      },
+      {
+       "id": 1218230,
+       "time": "2022-09-02T02:52",
+       "amount": 4303.34,
+       "currency": "US Dollar",
+       "format": "Wire"
+      },
+      {
+       "id": 2757503,
+       "time": "2022-09-05T23:31",
+       "amount": 1083.9,
+       "currency": "US Dollar",
+       "format": "ACH"
+      },
+      {
+       "id": 2758079,
+       "time": "2022-09-05T23:33",
+       "amount": 3626.65,
+       "currency": "US Dollar",
+       "format": "Credit Card"
+      }
+     ]
+    },
+    {
+     "from": "00220_800118660",
+     "to": "015730_804EA84F0",
+     "count": 10,
+     "transactions": [
+      {
+       "id": 904674,
+       "time": "2022-09-01T17:44",
+       "amount": 836.29,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 908603,
+       "time": "2022-09-01T17:51",
+       "amount": 2676.46,
+       "currency": "US Dollar",
+       "format": "Credit Card"
+      },
+      {
+       "id": 1485870,
+       "time": "2022-09-02T11:32",
+       "amount": 2676.46,
+       "currency": "US Dollar",
+       "format": "Credit Card"
+      },
+      {
+       "id": 1489002,
+       "time": "2022-09-02T11:38",
+       "amount": 836.29,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 2576254,
+       "time": "2022-09-05T14:11",
+       "amount": 2676.46,
+       "currency": "US Dollar",
+       "format": "Credit Card"
+      },
+      {
+       "id": 2581695,
+       "time": "2022-09-05T14:27",
+       "amount": 836.29,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 2936528,
+       "time": "2022-09-06T07:56",
+       "amount": 836.29,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 2937605,
+       "time": "2022-09-06T07:59",
+       "amount": 2676.46,
+       "currency": "US Dollar",
+       "format": "Credit Card"
+      },
+      {
+       "id": 3327599,
+       "time": "2022-09-07T03:16",
+       "amount": 2676.46,
+       "currency": "US Dollar",
+       "format": "Credit Card"
+      },
+      {
+       "id": 3330580,
+       "time": "2022-09-07T03:26",
+       "amount": 836.29,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      }
+     ]
+    },
+    {
+     "from": "00220_800129220",
+     "to": "00220_800118660",
+     "count": 1,
+     "transactions": [
+      {
+       "id": 1999712,
+       "time": "2022-09-03T14:29",
+       "amount": 3006.13,
+       "currency": "US Dollar",
+       "format": "ACH"
+      }
+     ]
+    },
+    {
+     "from": "010_8001072B0",
+     "to": "00220_800118660",
+     "count": 1,
+     "transactions": [
+      {
+       "id": 1997472,
+       "time": "2022-09-03T14:12",
+       "amount": 2350.77,
+       "currency": "US Dollar",
+       "format": "ACH"
+      }
+     ]
+    },
+    {
+     "from": "010_800113BF0",
+     "to": "00220_800118660",
+     "count": 1,
+     "transactions": [
+      {
+       "id": 1996972,
+       "time": "2022-09-03T14:08",
+       "amount": 1621.56,
+       "currency": "US Dollar",
+       "format": "ACH"
+      }
+     ]
+    },
+    {
+     "from": "012_80005B3E0",
+     "to": "00220_800118660",
+     "count": 14,
+     "transactions": [
+      {
+       "id": 784937,
+       "time": "2022-09-01T14:09",
+       "amount": 12759.4,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 795658,
+       "time": "2022-09-01T14:29",
+       "amount": 11822.17,
+       "currency": "US Dollar",
+       "format": "Credit Card"
+      },
+      {
+       "id": 1331480,
+       "time": "2022-09-02T06:31",
+       "amount": 12759.4,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 1340484,
+       "time": "2022-09-02T06:48",
+       "amount": 11822.17,
+       "currency": "US Dollar",
+       "format": "Credit Card"
+      },
+      {
+       "id": 2049021,
+       "time": "2022-09-03T20:35",
+       "amount": 12759.4,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 2051344,
+       "time": "2022-09-03T20:52",
+       "amount": 11822.17,
+       "currency": "US Dollar",
+       "format": "Credit Card"
+      },
+      {
+       "id": 2260406,
+       "time": "2022-09-04T21:01",
+       "amount": 12759.4,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 2262191,
+       "time": "2022-09-04T21:14",
+       "amount": 11822.17,
+       "currency": "US Dollar",
+       "format": "Credit Card"
+      },
+      {
+       "id": 2573480,
+       "time": "2022-09-05T14:02",
+       "amount": 11822.17,
+       "currency": "US Dollar",
+       "format": "Credit Card"
+      },
+      {
+       "id": 2580665,
+       "time": "2022-09-05T14:24",
+       "amount": 12759.4,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 2833566,
+       "time": "2022-09-06T02:40",
+       "amount": 12759.4,
+       "currency": "US Dollar",
+       "format": "Cheque"
+      },
+      {
+       "id": 2833799,
+       "time": "2022-09-06T02:41",
+       "amount": 11822.17,
+       "currency": "US Dollar",
+       "format": "Credit Card"
+      }
+     ]
+    }
+   ],
+   "hidden": {
+    "sources": 1,
+    "destinations": 0
+   },
+   "truth": {
+    "label": 1
+   }
+  }
+ ]
+}

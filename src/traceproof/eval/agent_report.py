@@ -117,4 +117,8 @@ def score(runs: list[dict], labels: dict, scores: dict, cutoff: float) -> dict:
             "D_after_checker": claim_rates(by["D"], "final"),
         },
         "cost": {c: cost(rs) for c, rs in by.items()},
+        "per_case": {
+            i: {"label": labels[i], **{k: v[i] for k, v in decisions.items()}}
+            for i in sorted(labels)
+        },
     }
