@@ -1,5 +1,7 @@
 # TraceProof
 
+**Live site:** https://traceproof-theta.vercel.app
+
 TraceProof takes a flagged account, follows its money through the transaction graph, and drafts a
 case note for a human analyst. Separate code recalculates every factual claim before it reaches the
 note. The project also tests, on cases held back for the purpose, whether the AI agent decides
