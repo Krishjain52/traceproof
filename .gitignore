@@ -1,0 +1,25 @@
+# private context and secrets
+.private/
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# data never leaves this machine
+/data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# build output
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+node_modules/
+.next/
+web/out/
+.vercel/
+.DS_Store
