@@ -1,6 +1,8 @@
-.PHONY: setup test seal-ibm seal-vesta draw-cases score-vesta score-detector score-agent site
+.PHONY: setup test demo train seal-ibm seal-vesta draw-cases score-vesta score-detector score-agent site
 setup:
 	uv sync
+demo:
+	uv run python -m traceproof.demo
 test:
 	uv run pytest -q
 # Run by a human in a separate terminal, once per dataset.
@@ -16,3 +18,8 @@ score-vesta score-detector score-agent: score-%:
 site:
 	uv run python -m traceproof.eval.export_site
 	cd web && npm ci && npm run build
+train:
+	uv run python -m traceproof.models.ibm_detector
+	uv run python -m traceproof.models.vesta prepare
+	for v in rules logistic tabular tabular_no_v graph graph_no_v; do uv run python -m traceproof.models.vesta train $$v || exit 1; done
+	uv run python -m traceproof.models.gnn

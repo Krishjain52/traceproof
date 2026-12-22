@@ -1,0 +1,12 @@
+{
+  "rows": {
+    "train": 354324,
+    "validation": 88581,
+    "test": 147635
+  },
+  "validation_start": 8745798,
+  "test_start": 11246665,
+  "sealed_sha256": {
+    "vesta_test_labels.parquet": "450d470c7e04d6162a239593708e969858a3a97f44704ace7be5cd88bed54d22"
+  }
+}

@@ -101,30 +101,53 @@ def fit_predict(variant: str, x: dict, y: pd.Series, threads: int) -> tuple[dict
     return {k: model.predict_proba(x[k])[:, 1] for k in ("validation", "test")}, extra
 
 
-def train(variant: str, threads: int) -> None:
+def load_meta() -> dict[str, pd.DataFrame]:
     meta = {n: pd.read_parquet(OUT / f"meta_{n}.parquet") for n in ("train", "validation", "test")}
-    x = {n: features(n, variant).loc[meta[n].index] for n in meta}
     if not meta["train"].TransactionDT.is_monotonic_increasing:
         raise RuntimeError("training rows must be in time order")
-    scores, extra = fit_predict(variant, x, meta["train"].isFraud, threads)
+    return meta
+
+
+def save_result(variant: str, scores: dict, n_features: int, extra: dict, meta: dict) -> None:
+    """Report on validation, and store test scores that nobody has compared with labels."""
     seen = pd.read_parquet(OUT / "seen.parquet").seen
     frames = {
-        n: pd.DataFrame({"t": meta[n].TransactionDT, "amount": meta[n].TransactionAmt,
-                         "seen": seen.loc[meta[n].index], "score": np.asarray(s, dtype="float64")})
+        n: pd.DataFrame(
+            {
+                "t": meta[n].TransactionDT,
+                "amount": meta[n].TransactionAmt,
+                "seen": seen.loc[meta[n].index],
+                "score": np.asarray(s, dtype="float64"),
+            }
+        )
         for n, s in scores.items()
-    }  # fmt: skip
+    }
     frames["validation"]["y"] = meta["validation"].isFraud
     thresholds = {f"{b:.2f}": threshold_for_budget(scores["validation"], b) for b in BUDGETS}
-    result = {"data": "Vesta / IEEE-CIS (real, anonymised)", "split": "validation",
-              "variant": variant, "features": x["train"].shape[1], **extra,
-              **report(frames["validation"], thresholds)}  # fmt: skip
+    result = {
+        "data": "Vesta / IEEE-CIS (real, anonymised)",
+        "split": "validation",
+        "variant": variant,
+        "features": n_features,
+        **extra,
+        **report(frames["validation"], thresholds),
+    }
     for n, f in frames.items():
         f.to_parquet(OUT / f"scores_{variant}_{n}.parquet")
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / f"vesta_validation_{variant}.json").write_text(json.dumps(result, indent=2) + "\n")
-    h = result["budgets"]["0.05"]
-    print(f"{variant:14} AP {result['average_precision']:.4f} {result['interval_95']['average_precision']}"
-          f" | at 5%: recall {h['recall']:.4f} precision {h['precision']:.4f}")  # fmt: skip
+    h, ci = result["budgets"]["0.05"], result["interval_95"]["average_precision"]
+    print(
+        f"{variant:14} AP {result['average_precision']:.4f} [{ci[0]:.3f}, {ci[1]:.3f}]"
+        f" | at 5%: recall {h['recall']:.4f} precision {h['precision']:.4f}"
+    )
+
+
+def train(variant: str, threads: int) -> None:
+    meta = load_meta()
+    x = {n: features(n, variant).loc[meta[n].index] for n in meta}
+    scores, extra = fit_predict(variant, x, meta["train"].isFraud, threads)
+    save_result(variant, scores, x["train"].shape[1], extra, meta)
 
 
 def main() -> None:
