@@ -143,9 +143,7 @@ def seal_ibm(con, raw: Path, public: Path, sealed: Path) -> dict:
     )
 
     cols = ", ".join(f"{c} VARCHAR" for c in IBM_COLUMNS)
-    con.execute(
-        f"CREATE OR REPLACE TABLE pat (pattern_id INTEGER, pattern_type VARCHAR, {cols})"
-    )
+    con.execute(f"CREATE OR REPLACE TABLE pat (pattern_id INTEGER, pattern_type VARCHAR, {cols})")
     parsed = parse_patterns(patterns)
     if not parsed:
         raise RuntimeError("no patterns parsed; check the pattern file format")

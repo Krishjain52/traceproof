@@ -14,3 +14,11 @@ so it is not used. The IBM data is synthetic.
 
 **Test answers are kept outside the repo.** A human runs the sealing script. This is a procedural
 safeguard on one computer, not proof against cheating.
+
+**The checker shares no query code with the agent.** It recalculates claims from the base table,
+and a test fails if it ever imports the agent package. It shows that facts are correct, not that
+the conclusion is right.
+
+**Agent test cases come from one alert queue.** Choosing innocent cases because the detector
+scored them highly would make the detector fail half the test by design. Both classes are drawn
+from the same alerts, and an "always escalate" baseline is reported.
