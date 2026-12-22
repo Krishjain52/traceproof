@@ -1,0 +1,63 @@
+{
+  "data": "IBM AMLworld HI-Small (synthetic)",
+  "unit": "account-day",
+  "split": "validation",
+  "rows": {
+    "fit": 1084755,
+    "early_stop": 225040,
+    "validation": 225074
+  },
+  "positive_rate": {
+    "fit": 0.0022631838525750056,
+    "validation": 0.003416654078214276
+  },
+  "trees": 187,
+  "average_precision": {
+    "xgboost": 0.4743919623694777,
+    "rule_counterparty_count": 0.03012784640334107
+  },
+  "budgets": {
+    "0.001": {
+      "threshold": 0.6792778968811035,
+      "flag_rate": 0.0009996712192434489,
+      "precision": 0.8933333333333333,
+      "recall": 0.2613784135240572
+    },
+    "0.005": {
+      "threshold": 0.12767286598682404,
+      "flag_rate": 0.004998356096217244,
+      "precision": 0.3457777777777778,
+      "recall": 0.505851755526658
+    },
+    "0.01": {
+      "threshold": 0.0692300796508789,
+      "flag_rate": 0.009996712192434488,
+      "precision": 0.20755555555555555,
+      "recall": 0.6072821846553966
+    },
+    "0.02": {
+      "threshold": 0.03239066153764725,
+      "flag_rate": 0.019997867368065615,
+      "precision": 0.12197289491224172,
+      "recall": 0.7139141742522757
+    },
+    "0.05": {
+      "threshold": 0.006561398506164551,
+      "flag_rate": 0.049996889911762356,
+      "precision": 0.05785123966942149,
+      "recall": 0.846553966189857
+    }
+  },
+  "top_features_by_gain": [
+    "n_ach",
+    "n_cheque",
+    "n_fx",
+    "days_since",
+    "past_active_days",
+    "currencies",
+    "new_others",
+    "n_self",
+    "destinations",
+    "size_max"
+  ]
+}

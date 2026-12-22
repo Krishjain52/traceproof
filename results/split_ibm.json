@@ -1,0 +1,16 @@
+{
+  "rows": {
+    "train": 3046186,
+    "validation": 761430,
+    "test": 1269621
+  },
+  "validation_start": "2022-09-06T13:34:00",
+  "test_start": "2022-09-08T03:10:00",
+  "last_day_kept": "2022-09-10",
+  "tail_rows_cut": 1108,
+  "synthetic": true,
+  "sealed_sha256": {
+    "ibm_patterns_sealed.parquet": "ae2cc288b625ba641f289b16a1c89150aa5d38e02b2d3c4b18503d06fd1dc51c",
+    "ibm_test_labels.parquet": "92f8a177800aa9ea5d4c6e9ad5eee1e6381426197c7a8219e9ff0ff655c4f55b"
+  }
+}

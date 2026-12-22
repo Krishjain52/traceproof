@@ -26,3 +26,7 @@ from the same alerts, and an "always escalate" baseline is reported.
 **Path search is a bounded beam search.** Tracing follows at most 4 hops, moves only forward in
 time, and keeps the largest payments relative to the typical payment in the same currency. It can
 miss a path, so "no cycle found" is never treated as proof that there is none.
+
+**The IBM alert detector scores whole account-days.** Days that contain a split boundary
+(6 and 8 September) are left out of every split. ACH payments are its strongest signal, which is
+probably an artefact of how the synthetic data was generated, not a fact about real banks.
