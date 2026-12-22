@@ -1,0 +1,13 @@
+{
+  "data": "IBM AMLworld HI-Small (synthetic)",
+  "split": "test",
+  "unit": "account-day",
+  "rows": 494707,
+  "positive_rate": 0.0030300763886502518,
+  "average_precision": 0.44461535275825814,
+  "at_alert_threshold": {
+    "flag_rate": 0.004794757300786122,
+    "precision": 0.3157672849915683,
+    "recall": 0.49966644429619744
+  }
+}
