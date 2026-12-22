@@ -3,7 +3,7 @@
 TraceProof takes a flagged account, follows its money through the transaction graph, and drafts a
 case note for a human analyst. Separate code recalculates every factual claim before it reaches the
 note. The project also tests, on cases held back for the purpose, whether the AI agent decides
-better than the fraud detector alone.
+better than the fraud detector alone. **It does not, and the results below show by how much.**
 
 <!-- results -->
 ## Results
@@ -25,6 +25,26 @@ On 147,635 later transactions, the chosen model caught **51.7% of fraud at 39.8%
 Graph features did not measurably help: they changed average precision by -0.004 (95% interval -0.011 to +0.002). The graph network lost to XGBoost.
 
 A second scorer, written without seeing the first, checked 119 numbers. 82 were identical. The rest differ by at most 0.0009, because the two place a cutoff slightly differently between the same two scores.
+
+### Does the agent help? (synthetic data)
+
+60 test alerts, half laundering and half innocent. This balance is deliberate and is not the real-world rate.
+
+| Method | Correct | Decided | Laundering escalated | Innocent cleared |
+|---|---|---|---|---|
+| Escalate everything | 30 of 60 | 60 of 60 | 30 of 30 | 0 of 30 |
+| Detector alone | 51 of 60 | 60 of 60 | 24 of 30 | 27 of 30 |
+| One-shot LLM | 30 of 60 | 59 of 60 | 7 of 30 | 23 of 30 |
+| Full system, before the checker | 32 of 60 | 58 of 60 | 11 of 30 | 21 of 30 |
+| Full system | 27 of 60 | 51 of 60 | 8 of 30 | 19 of 30 |
+
+Against the detector alone, the full system fixed **3** decisions and broke **19** (exact McNemar p = 0.00086). Unsupported claims went from 39 of 161 before the checker to 8 of 150 after it.
+
+So the detector should keep the decision. The checker did its own job, removing most wrong facts, but correct facts did not lead to correct conclusions. The agent also rarely named the other accounts in the true laundering pattern: 1 of 325 appeared in its checked claims.
+
+A typical case took the full system 4 model requests, 16,133 input tokens and 6.7 seconds of model time, against 1, 3,973 and 2.4 for the one-shot LLM.
+
+**Blind judging.** Separate Claude processes read 28 notes, each twice, without knowing the project or the method. They spotted a planted error in 4 of 4 readings that had one, with agreement of kappa 0.85. They called 64 of 118 one-shot statements supported, and 50 of 102 from the full system. The conclusions were rated 2.2 and 1.9 out of 5.
 
 ### Checker (synthetic data)
 
@@ -76,7 +96,17 @@ make test
 To rebuild everything, download both datasets into `data/raw`, put a Gemini key in `.env` (see
 `.env.example`), then run the `seal`, `train` and `score` targets in the `Makefile`.
 
+## How it was built
+
+Built with the help of AI coding tools. The code was validated with automated tests, a leakage audit
+and independent rescoring. Case notes were judged blind by Claude models that had no access to the
+project; the agent itself runs on Gemini.
+
 ## Limits
+
+- The agent's recommendation should not be relied on. It did worse than the detector alone.
+- The checker only covers numbers and accounts. A sentence of opinion, such as "this looks like bill
+  payments", passes through unchecked, and blind judges found such sentences contradicted.
 
 - Agent results come from synthetic data and may not carry over to a real bank.
 - The Vesta data has no customer id. "Customer" means a guess built from card and address fields.

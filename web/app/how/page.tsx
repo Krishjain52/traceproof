@@ -19,7 +19,8 @@ export default function How() {
       <p><strong>IBM AMLworld (HI-Small):</strong> synthetic bank transfers with labelled laundering patterns, under the CDLA-Sharing-1.0 licence. Every case on this site comes from it.</p>
       <h2>Limits</h2>
       <ul>
-        <li>The checker proves that facts are right, not that the conclusion is.</li>
+        <li>In the final test the agent decided worse than the detector alone, so its recommendation should not be relied on.</li>
+        <li>The checker covers numbers and accounts. It does not check opinions, and it does not prove that the conclusion is right.</li>
         <li>Agent results come from synthetic data. They may not carry over to a real bank.</li>
         <li>The money tracing is a bounded search, so it can miss a path.</li>
         <li>No working analyst has tested this, so it makes no claim about time saved.</li>

@@ -71,8 +71,43 @@ def agent(a: dict) -> list[str]:
         out.append(f"| {name} | {' | '.join(cells)} |")
     rate = lambda x: f"{x['hits']} of {x['n']}"
     out += ["", (f"Against the detector alone, the full system fixed **{c['helped']}** decisions and broke "
-            f"**{c['hurt']}** (exact McNemar p = {c['mcnemar_exact_p']:.2f}). Unsupported claims went from "
+            f"**{c['hurt']}** (exact McNemar p = {c['mcnemar_exact_p']:.2g}). Unsupported claims went from "
             f"{rate(u['D_before_checker'])} before the checker to {rate(u['D_after_checker'])} after it.")]  # fmt: skip
+    return out
+
+
+def agent_extra(a: dict) -> list[str]:
+    d, b = a["cost"]["D"], a["cost"]["B"]
+    e = a["evidence_recall"]["D"]["pattern_accounts"]
+    out = [
+        "",
+        (
+            "So the detector should keep the decision. The checker did its own job, removing most wrong facts, "
+            "but correct facts did not lead to correct conclusions. The agent also rarely named the other "
+            f"accounts in the true laundering pattern: {e['hits']} of {e['n']} appeared in its checked claims."
+        ),
+        "",
+        (
+            f"A typical case took the full system {d['median_requests']:.0f} model requests, "
+            f"{d['median_input_tokens']:,.0f} input tokens and {d['median_model_seconds']:.1f} seconds of model "
+            f"time, against {b['median_requests']:.0f}, {b['median_input_tokens']:,.0f} and "
+            f"{b['median_model_seconds']:.1f} for the one-shot LLM."
+        ),
+    ]
+    if j := load("judging"):
+        x, y = j["statements"]["one_shot"], j["statements"]["full_system"]
+        r = j["mean_conclusion_rating"]
+        out += [
+            "",
+            (
+                f"**Blind judging.** Separate Claude processes read {j['packets']['B'] + j['packets']['D']} notes, "
+                "each twice, without knowing the project or the method. They spotted a planted error in "
+                f"{j['planted_errors_caught']} readings that had one, with agreement of kappa "
+                f"{j['agreement_kappa']:.2f}. They called {x['supported']} of {sum(x.values())} one-shot "
+                f"statements supported, and {y['supported']} of {sum(y.values())} from the full system. The "
+                f"conclusions were rated {r['one_shot']:.1f} and {r['full_system']:.1f} out of 5."
+            ),
+        ]
     return out
 
 
@@ -80,7 +115,7 @@ def main() -> None:
     lines = ["## Results", ""]
     lines += fraud(load("test_vesta"))
     if a := load("test_agent"):
-        lines += agent(a)
+        lines += agent(a) + agent_extra(a)
     if k := load("checker_error_rates"):
         lines += ["", "### Checker (synthetic data)", "",
                   (f"It caught {k['corrupted_claims_caught']:,} of {k['corrupted_claims']:,} deliberately "

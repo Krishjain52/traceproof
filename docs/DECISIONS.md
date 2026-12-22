@@ -59,3 +59,10 @@ The two scorers place a cutoff at different points between the same two validati
 flags 1 to 6 more of the 147,635 payments at 15 cutoffs. The guessed limit was replaced by an exact
 rule: every difference must come from those particular rows. All 37 differences pass it, and altered
 numbers fail it. Average precision matched exactly. Neither set of published numbers was changed.
+
+**The agent lost the final test, and nothing was changed afterwards.** The small validation runs had
+looked level with the detector. With 12 to 14 cases each they were too small to rely on, which the
+60-case test showed. The system stays as frozen, and the result is published as the main finding.
+
+**Blind judging exposed a gap in the checker.** It removes unsupported numbers and accounts, but not
+opinions. A next version should reject any sentence that no checked claim supports.

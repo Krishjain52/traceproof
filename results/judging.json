@@ -1,0 +1,35 @@
+{
+  "data": "IBM AMLworld HI-Small (synthetic), test cases with at most 40 transactions",
+  "judge_models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+  ],
+  "packets": {
+    "B": 14,
+    "D": 14,
+    "control_right": 2,
+    "control_wrong": 2
+  },
+  "judgements_per_packet": 2,
+  "unusable_judgements": 0,
+  "planted_errors_caught": "4 of 4",
+  "true_control_statements_called_false": "0 of 20",
+  "agreement_kappa": 0.8542587504479752,
+  "agreement_share": 0.9180327868852459,
+  "statements": {
+    "one_shot": {
+      "supported": 64,
+      "cannot tell": 45,
+      "contradicted": 9
+    },
+    "full_system": {
+      "supported": 50,
+      "cannot tell": 42,
+      "contradicted": 10
+    }
+  },
+  "mean_conclusion_rating": {
+    "one_shot": 2.2142857142857144,
+    "full_system": 1.8571428571428572
+  }
+}

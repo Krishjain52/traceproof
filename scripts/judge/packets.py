@@ -68,7 +68,7 @@ def build() -> None:
     if folder.exists():
         raise SystemExit("Packets already exist.")
     cases = {c["case_id"]: c for c in json.loads(Path("data/ibm/test_cases.json").read_text())}
-    runs = [json.loads(x) for x in Path("data/ibm/test_runs.jsonl").open()]
+    runs = [json.loads(x) for x in Path("data/ibm/test_runs.jsonl").read_text().splitlines()]
     con, rng = connect(), random.Random(secrets.randbits(64))
     rng.shuffle(runs)
     usable = defaultdict(list)
