@@ -156,6 +156,7 @@ def test_checker_never_imports_the_agent():
         ("Account 070_HUB received $36,600.00 from other accounts.", True),
         ("It had four sources between 2022-09-05 and 2022-09-05 14:00.", True),
         ("The timing deserves a closer look.", True),
+        ("The SUM_IN of account 070_HUB is 36600 (c1).", True),
         ("Account 070_HUB received $99,000.", False),
         ("Account 1_A received $36,600.", False),
         ("Account 5_ZZ is involved.", False),

@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -32,7 +33,7 @@ class Gemini:
         self, model: str, cache: Path = Path("data/llm_cache"), rpm: float = 10, seed: int = 7
     ):
         self.model, self.cache, self.gap, self.seed = model, cache, 60 / rpm, seed
-        self.last = 0.0
+        self.next_slot, self.lock = 0.0, threading.Lock()
         cache.mkdir(parents=True, exist_ok=True)
 
     def generate(self, system: str, contents: list, tools: list, allowed: list[str]) -> dict:
@@ -69,8 +70,11 @@ class Gemini:
 
     def _post(self, payload: bytes) -> tuple[dict, float]:
         for attempt in range(6):
-            time.sleep(max(0.0, self.last + self.gap - time.monotonic()))
-            self.last = began = time.monotonic()
+            with self.lock:  # threads share one request rate
+                slot = max(time.monotonic(), self.next_slot)
+                self.next_slot = slot + self.gap
+            time.sleep(max(0.0, slot - time.monotonic()))
+            began = time.monotonic()
             request = urllib.request.Request(
                 URL.format(model=self.model),
                 data=payload,

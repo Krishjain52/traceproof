@@ -115,7 +115,13 @@ def full_system(llm, con, alert: dict) -> dict:
     checker = Checker(con, alert["as_of"])
     declared = [*prompts.TOOLS, prompts.SUBMIT]
     names = [t["name"] for t in prompts.TOOLS]
-    contents = [{"role": "user", "parts": [{"text": _alert_text(alert)}]}]
+    # Every investigation starts with these two, so running them up front saves model requests.
+    opening = {
+        name: tools.call(name, {"account": alert["account"]})
+        for name in ("account_summary", "score_explanation")
+    }
+    text = f"{_alert_text(alert)}\n\n{json.dumps(opening, default=str)}"
+    contents = [{"role": "user", "parts": [{"text": text}]}]
     report = call = None
     for turn in range(MAX_TOOL_TURNS + 1):
         left = MAX_TOOL_CALLS - len(tools.log)

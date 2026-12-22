@@ -1,0 +1,29 @@
+{
+  "data": "IBM AMLworld HI-Small (synthetic), validation period",
+  "accounts": 60,
+  "correct_claims": 461,
+  "correct_claims_rejected": 0,
+  "corrupted_claims": 1172,
+  "corrupted_claims_caught": 1172,
+  "by_corruption": {
+    "correct": {
+      "supported": 461
+    },
+    "wrong account": {
+      "contradicted": 287,
+      "cannot_check": 86
+    },
+    "wrong amount": {
+      "contradicted": 348
+    },
+    "wrong date": {
+      "contradicted": 155,
+      "cannot_check": 18
+    },
+    "wrong direction": {
+      "contradicted": 278
+    }
+  },
+  "missed": [],
+  "wrongly_rejected": []
+}

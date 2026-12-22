@@ -18,16 +18,20 @@ Claims
 - CYCLE_EXISTS: account, txn_ids in order, returning to the same account.
 - PEER_PERCENTILE: account, metric (SUM_IN or SUM_OUT), currency, start, end, value.
 - "supports" says whether the fact points to "suspicion" or "innocence".
+- start and end are required wherever they are listed above. Copy them from the tool result the value came from.
 - Self transfers do not count in sums or counts.
 
 Note
-- Write 3 to 6 plain sentences for the analyst. Every number and account id in the note must appear in one of your claims, or that sentence will be deleted."""
+- Write 3 to 6 plain sentences for the analyst. Every number and account id in the note must appear in one of your claims, or that sentence will be deleted. Do not mention claim ids or transaction ids in the note."""
 
 TOOL_AGENT = (
     RULES
     + """
 
 Method
+- The account summary and score explanation are already done for you. Next, find out where the money came from and where it went, and who the counterparties are, before you decide.
+- Trace the money through the graph at least once with trace_forward or trace_backward.
+- A self transfer has the same account id on both sides. Two different ids are two different accounts, even at the same bank.
 - Call tools to gather evidence, choosing each step from what you have found. You may call several tools at once, and should when they do not depend on each other. You have at most 10 tool calls.
 - Then call submit_report once."""
 )

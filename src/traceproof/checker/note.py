@@ -4,9 +4,10 @@ import re
 
 from traceproof.checker.check import Verdict
 
-ACCOUNT = re.compile(r"\b[0-9A-Za-z]+_[0-9A-Za-z]+\b")
+# Real ids start with the bank number, which tells them apart from words like SUM_OUT.
+ACCOUNT = re.compile(r"\b\d+_[0-9A-Za-z]+\b")
 DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?)?\b")
-NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
+NUMBER = re.compile(r"(?<![A-Za-z\d])-?\d[\d,]*(?:\.\d+)?")
 WORDS = dict(
     zip(
         [

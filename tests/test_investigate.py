@@ -43,7 +43,7 @@ def base(con):  # noqa: F811
 def test_clean_report_needs_no_repair(base):
     out = full_system(FakeLLM(LOOK, report(*GOOD)), base, ALERT)
     assert out["final"]["recommendation"] == "escalate" and not out["repaired"]
-    assert out["requests"] == 2 and len(out["tool_log"]) == 1
+    assert out["requests"] == 2 and len(out["tool_log"]) == 3
 
 
 def test_one_repair_can_fix_a_wrong_claim(base):

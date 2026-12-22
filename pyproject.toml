@@ -9,6 +9,7 @@ dependencies = [
   "pandas>=2.2,<3",
   "pyarrow>=17",
   "scikit-learn>=1.5",
+  "scipy>=1.13",
   "xgboost>=2.1",
   "networkx>=3.3",
   "pydantic>=2.8",
