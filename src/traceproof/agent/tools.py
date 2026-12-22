@@ -99,6 +99,10 @@ class Tools:
                GROUP BY 1 ORDER BY n_in + n_out DESC, 1 LIMIT 15""",
             [account, a, b],
         )
+        for row in by_currency:
+            row["pass_through"] = (
+                round(row["sum_out"] / row["sum_in"], 4) if row["sum_in"] else None
+            )
         overall = self._rows(
             """SELECT count(DISTINCT from_account) FILTER (from_account <> $1) AS sources,
                       count(DISTINCT to_account) FILTER (to_account <> $1) AS destinations,
@@ -134,6 +138,16 @@ class Tools:
         for r in rows:
             del r["total"]
         return {"total_matching": total, "shown": len(rows), "transactions": rows}
+
+    def latest(self, account: str, limit: int) -> list[dict]:
+        """Most recent transactions, for the one-shot baseline. Not offered to the agent."""
+        return self._rows(
+            """SELECT txn_id, ts, from_account, to_account, amount_paid, payment_currency,
+                      amount_received, receiving_currency, payment_format
+               FROM {t} WHERE (from_account = $1 OR to_account = $1) AND ts <= $2
+               ORDER BY ts DESC, txn_id DESC LIMIT $3""",
+            [account, self.as_of, limit],
+        )
 
     def counterparties(
         self, account: str, direction: str, start: str | None = None, end: str | None = None
@@ -297,5 +311,6 @@ def _brief(path: list[dict]) -> dict:
         "txn_ids": [s["txn_id"] for s in path],
         "accounts": [path[0]["from_account"], *(s["to_account"] for s in path)],
         "times": [s["ts"] for s in path],
+        "minutes_from_first": [(s["ts"] - path[0]["ts"]).total_seconds() / 60 for s in path],
         "amounts": [f"{s['amount_paid']:.2f} {s['payment_currency']}" for s in path],
     }
