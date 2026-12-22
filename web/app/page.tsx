@@ -43,7 +43,7 @@ export default function Home() {
             <div><h3>The agent follows the money</h3><p>It chooses from nine read-only tools to see who paid the account and where the money went next.</p></div>
             <div className="chain">
               <p>Another account<span className="id">{paidIn?.from}</span></p><b>{amount(paidIn)}</b>
-              <p className="main">The account in question<span className="id">{c.account}</span></p><b>{amount(paidOut)}</b>
+              <p className="main">This account<span className="id">{c.account}</span></p><b>{amount(paidOut)}</b>
               <p>A third account<span className="id">{paidOut?.to}</span></p>
             </div>
           </li>
