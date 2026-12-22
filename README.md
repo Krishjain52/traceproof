@@ -6,6 +6,28 @@ note. The project also tests, on cases held back for the purpose, whether the AI
 better than the fraud detector alone.
 
 <!-- results -->
+## Results
+
+### Fraud detection (real, anonymised card payments)
+
+On 147,635 later transactions, the chosen model caught **51.7% of fraud at 39.8% precision** while flagging 4.5% of payments. The fraud rate is 3.5%.
+
+| Model | Average precision | 95% interval | Fraud caught | Precision |
+|---|---|---|---|---|
+| Simple rules | 0.042 | 0.039 to 0.046 | 6.1% | 3.5% |
+| Logistic regression | 0.258 | 0.233 to 0.286 | 34.2% | 26.3% |
+| Graph neural network | 0.388 | 0.359 to 0.418 | 47.1% | 34.4% |
+| XGBoost, graph features, no `V` columns | 0.468 | 0.439 to 0.496 | 51.5% | 39.0% |
+| XGBoost, table features, no `V` columns | 0.471 | 0.443 to 0.498 | 51.6% | 39.4% |
+| XGBoost, graph features | 0.479 | 0.450 to 0.508 | 51.4% | 39.8% |
+| **XGBoost, table features** (chosen on validation) | 0.483 | 0.454 to 0.513 | 51.7% | 39.8% |
+
+Graph features did not measurably help: they changed average precision by -0.004 (95% interval -0.011 to +0.002). The graph network lost to XGBoost.
+
+### Checker (synthetic data)
+
+It caught 1,172 of 1,172 deliberately corrupted claims and wrongly rejected 0 of 461 correct ones.
+<!-- /results -->
 
 ## How it works
 

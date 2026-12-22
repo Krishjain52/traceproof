@@ -1,4 +1,4 @@
-.PHONY: setup test demo train seal-ibm seal-vesta draw-cases score-vesta score-detector score-agent site
+.PHONY: setup test demo train seal-ibm seal-vesta draw-cases score-vesta score-detector score-agent rescore site
 setup:
 	uv sync
 demo:
@@ -23,3 +23,7 @@ train:
 	uv run python -m traceproof.models.vesta prepare
 	for v in rules logistic tabular tabular_no_v graph graph_no_v; do uv run python -m traceproof.models.vesta train $$v || exit 1; done
 	uv run python -m traceproof.models.gnn
+# Independent scorer, written without seeing ours. The test run needs the sealed labels.
+rescore:
+	uv run python scripts/rescore.py --split test
+	uv run python scripts/compare_rescore.py test results/rescore_test.json
