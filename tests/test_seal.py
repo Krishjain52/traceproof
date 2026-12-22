@@ -2,8 +2,13 @@ import duckdb
 import numpy as np
 import pytest
 
-from traceproof.data.seal import seal
+from traceproof.data.seal import seal as seal_one
 from traceproof.data.splits import assign_split, last_full_day, time_cutoffs
+
+
+def seal(raw, public, sealed, results):
+    return {name: seal_one(name, raw, public, sealed, results) for name in ("ibm", "vesta")}
+
 
 HEADER = (
     "Timestamp,From Bank,Account,To Bank,Account,Amount Received,Receiving Currency,"
@@ -47,7 +52,7 @@ def world(tmp_path):
         text += f"BEGIN LAUNDERING ATTEMPT - {title}\n{body}\nEND LAUNDERING ATTEMPT - {name}\n\n"
     (raw / "HI-Small_Patterns.txt").write_text(text)
     (raw / "download.zip").write_bytes(b"contains labels")
-    return raw, tmp_path / "public", tmp_path / "sealed", tmp_path / "manifest.json"
+    return raw, tmp_path / "public", tmp_path / "sealed", tmp_path / "results"
 
 
 def read(path, columns="*"):
@@ -73,7 +78,7 @@ def test_no_public_test_file_has_labels(world):
         assert not {"isFraud", "is_laundering"} & set(names)
     assert len(list(public.glob("*test*"))) == 2
     assert not any(raw.iterdir())
-    assert (sealed / "raw" / "download.zip").exists()
+    assert (sealed / "ibm" / "raw" / "download.zip").exists()
 
 
 def test_sealed_labels_line_up_with_test_rows(world):
@@ -83,8 +88,12 @@ def test_sealed_labels_line_up_with_test_rows(world):
         ("vesta_test_unlabelled", "vesta_test_labels", "TransactionID"),
         ("ibm_test_unlabelled", "ibm_test_labels", "txn_id"),
     ):
-        assert read(public / f"{test}.parquet", key) == read(sealed / f"{labels}.parquet", key)
-    assert all(y == int(i % 10 == 0) for i, y in read(sealed / "vesta_test_labels.parquet"))
+        assert read(public / f"{test}.parquet", key) == read(
+            sealed / labels.split("_")[0] / f"{labels}.parquet", key
+        )
+    assert all(
+        y == int(i % 10 == 0) for i, y in read(sealed / "vesta" / "vesta_test_labels.parquet")
+    )
 
 
 def test_ibm_tail_accounts_and_patterns(world):
@@ -97,7 +106,8 @@ def test_ibm_tail_accounts_and_patterns(world):
     assert all(a.startswith("070_8000F") for (a,) in accounts)
     assert {r[0] for r in read(public / "ibm_patterns.parquet", "pattern_type")} == {"FAN-OUT"}
     hidden = {
-        tuple(r) for r in read(sealed / "ibm_patterns_sealed.parquet", "pattern_type, assigned")
+        tuple(r)
+        for r in read(sealed / "ibm" / "ibm_patterns_sealed.parquet", "pattern_type, assigned")
     }
     assert hidden == {("CYCLE", "crosses"), ("STACK", "test")}
 
@@ -109,5 +119,12 @@ def test_refuses_to_run_twice_or_on_missing_files(world, tmp_path):
     empty = tmp_path / "empty"
     empty.mkdir()
     with pytest.raises(SystemExit, match="Nothing was changed"):
-        seal(empty, tmp_path / "p2", tmp_path / "s2", tmp_path / "m2.json")
+        seal(empty, tmp_path / "p2", tmp_path / "s2", tmp_path / "r2")
     assert not (tmp_path / "s2").exists()
+
+
+def test_sealing_one_dataset_leaves_the_other_alone(world):
+    raw, public, sealed, results = world
+    seal_one("ibm", raw, public, sealed, results)
+    assert {p.name for p in raw.iterdir()} == {"train_transaction.csv", "train_identity.csv"}
+    assert not list(public.glob("vesta*"))

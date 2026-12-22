@@ -1,6 +1,6 @@
-"""Split both datasets by time and move every test answer outside the repo.
+"""Split a dataset by time and move every test answer outside the repo.
 
-A human runs this once, in their own terminal:  make seal
+A human runs this once per dataset, in their own terminal:  make seal-ibm, make seal-vesta
 
 Writes train/validation data and *unlabelled* test data to data/public. Moves test labels,
 pattern answers and all raw files to ~/traceproof-sealed. Prints nothing about test labels.
@@ -187,42 +187,43 @@ def _sha256(path: Path) -> str:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def seal(raw: Path, public: Path, sealed: Path, manifest: Path) -> dict:
+DATASETS = {"vesta": (VESTA_FILES, seal_vesta), "ibm": (IBM_FILES, seal_ibm)}
+
+
+def seal(name: str, raw: Path, public: Path, sealed_root: Path, results: Path) -> dict:
+    files, split = DATASETS[name]
+    sealed, manifest = sealed_root / name, results / f"split_{name}.json"
     if manifest.exists() or (sealed.exists() and any(sealed.iterdir())):
         raise SystemExit("Already sealed, or a previous run stopped partway. Nothing was changed.")
-    found = {
-        name: fn
-        for name, files, fn in (
-            ("vesta", VESTA_FILES, seal_vesta),
-            ("ibm", IBM_FILES, seal_ibm),
-        )
-        if all((raw / f).is_file() for f in files)
-    }
-    if set(found) != {"vesta", "ibm"}:
-        raise SystemExit(f"Need all of {VESTA_FILES + IBM_FILES} in {raw}. Nothing was changed.")
+    if not all((raw / f).is_file() for f in files):
+        raise SystemExit(f"Need {files} in {raw}. Nothing was changed.")
     public.mkdir(parents=True, exist_ok=True)
-    sealed.mkdir(parents=True, exist_ok=True, mode=0o700)
+    sealed_root.mkdir(parents=True, exist_ok=True, mode=0o700)
+    sealed.mkdir(exist_ok=True, mode=0o700)
     with duckdb.connect() as con:
         con.execute("SET memory_limit = '8GB'")
-        result = {name: fn(con, raw, public, sealed) for name, fn in found.items()}
+        result = split(con, raw, public, sealed)
     result["sealed_sha256"] = {p.name: _sha256(p) for p in sorted(sealed.glob("*.parquet"))}
-    # Move everything in raw, including downloaded zips, because they contain the labels too.
+    # Downloaded zips and extra files may hold labels too, so they move with their dataset.
+    other_files = {f for key, (fs, _) in DATASETS.items() if key != name for f in fs}
     (sealed / "raw").mkdir()
     for item in sorted(raw.iterdir()):
-        shutil.move(item, sealed / "raw" / item.name)
-    manifest.parent.mkdir(parents=True, exist_ok=True)
+        if item.name not in other_files:
+            shutil.move(item, sealed / "raw" / item.name)
+    results.mkdir(parents=True, exist_ok=True)
     manifest.write_text(json.dumps(result, indent=2) + "\n")
     return result
 
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("dataset", choices=sorted(DATASETS))
     p.add_argument("--raw", type=Path, default=Path("data/raw"))
     p.add_argument("--public", type=Path, default=Path("data/public"))
     p.add_argument("--sealed", type=Path, default=Path.home() / "traceproof-sealed")
-    p.add_argument("--manifest", type=Path, default=Path("results/split_manifest.json"))
+    p.add_argument("--results", type=Path, default=Path("results"))
     a = p.parse_args()
-    print(json.dumps(seal(a.raw, a.public, a.sealed, a.manifest), indent=2))
+    print(json.dumps(seal(a.dataset, a.raw, a.public, a.sealed, a.results), indent=2))
 
 
 if __name__ == "__main__":
