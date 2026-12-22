@@ -1,71 +1,99 @@
 import type { Metadata } from "next";
+import { Tag } from "@/components/Mark";
 import { num, pct, range, results_ as r } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Results" };
 
 const MODELS: [string, string][] = [
-  ["rules", "Simple rules"], ["logistic", "Logistic regression"], ["tabular", "XGBoost, table features"],
-  ["gnn", "Graph neural network"], ["graph", "XGBoost, plus graph features"], ["tabular_no_v", "XGBoost, table, without V columns"],
-  ["graph_no_v", "XGBoost, graph, without V columns"],
+  ["tabular", "XGBoost"], ["graph", "XGBoost with graph features"], ["tabular_no_v", "XGBoost, no V columns"],
+  ["graph_no_v", "XGBoost with graph features, no V columns"], ["gnn", "Graph neural network"],
+  ["logistic", "Logistic regression"], ["rules", "Simple rules"],
 ];
-const AGENTS: [string, string][] = [
-  ["always_escalate", "Escalate everything"], ["A_detector", "Detector alone"], ["B_one_shot", "One-shot model"],
-  ["D_before_checker", "Full system, before the checker"], ["D_full_system", "Full system"],
+const WAYS: [string, string][] = [
+  ["A_detector", "Fraud model alone"], ["D_before_checker", "AI agent, before the checker"],
+  ["always_escalate", "Call everyone suspicious"], ["B_one_shot", "AI asked once, no tools"], ["D_full_system", "AI agent, full system"],
 ];
 
 export default function Results() {
-  const test = r.test_vesta?.models;
-  const model = (k: string) => (test ? test[k] : r[`vesta_validation_${k}`]);
-  const versions = Object.values<any>(r.agent_validation?.versions ?? {});
-  const agent = r.test_agent ?? versions.at(-1);
-  const checker = r.checker_error_rates;
-  const u = agent?.unsupported_claims;
-  const j = r.judging;
-  const total = (x: Record<string, number>) => Object.values(x).reduce((a, b) => a + b, 0);
-  const match = r.rescore_match_test;
-  const graph = r.test_vesta?.comparisons?.graph_features;
+  const t = r.test_vesta, a = r.test_agent, k = r.checker_error_rates, j = r.judging, u = a.unsupported_claims;
+  const head = t.models[t.headline_model], b = head.budgets["0.05"], g = t.comparisons.graph_features;
+  const top = 0.6; // end of the chart's scale
+  const total = (x: Record<string, number>) => Object.values(x).reduce((m, n) => m + n, 0);
   return (
     <>
-      <h1>Results</h1>
-      <section>
-        <h2>Fraud detection on real transactions</h2>
-        <p>Anonymised card payments from the Vesta / IEEE-CIS dataset, split by time. {test ? "Scored once on the final 25% of the period." : "These are validation numbers. The final test is pending."}</p>
-        <div className="table-wrap" tabIndex={0} role="region" aria-label="Model results, scrollable"><table>
-          <thead><tr><th>Model</th><th className="right">Average precision</th><th className="right">95% interval</th><th className="right">Fraud caught</th><th className="right">Precision</th><th className="right">Flagged</th></tr></thead>
-          <tbody>{MODELS.map(([k, name]) => { const m = model(k), b = m?.budgets?.["0.05"]; return (
-            <tr key={k}><td>{k === r.test_vesta?.headline_model ? <strong>{name} (chosen)</strong> : name}</td><td className="right">{num(m?.average_precision)}</td><td className="right">{range(m?.interval_95?.average_precision, false)}</td>
-              <td className="right">{pct(b?.recall)}</td><td className="right">{pct(b?.precision)}</td><td className="right">{pct(b?.flag_rate)}</td></tr>); })}</tbody>
-        </table></div>
-        {graph && <p>Graph features did not measurably help: they changed average precision by {graph.difference.toFixed(3)} (95% interval {graph.interval_95[0].toFixed(3)} to {graph.interval_95[1].toFixed(3)}). The model marked as chosen was picked on validation data, before the test.</p>}
-        {match?.match && <p>A second scorer, written without seeing the first, confirmed these numbers.</p>}
-        <p className="muted small">The threshold flags 5% of validation transactions. Average precision runs from the fraud rate (a random guess) to 1.</p>
+      <section className="band">
+        <h1>Results</h1>
+        <p className="lead">There were two tests. One used real card payments to see how well fraud can be detected. The other used synthetic bank accounts to see whether the AI agent helps.</p>
       </section>
-      <section>
-        <h2>Does the agent help?</h2>
-        <p>The same alerts, decided in different ways. Synthetic data, {agent ? `${agent.cases} cases` : "pending"}, half laundering and half innocent. {r.test_agent ? "Final test." : "These are validation numbers. The final test is pending."}</p>
-        <div className="table-wrap" tabIndex={0} role="region" aria-label="Agent results, scrollable"><table>
-          <thead><tr><th>Method</th><th className="right">Correct</th><th className="right">Decided</th><th className="right">Correct when decided</th><th className="right">Laundering escalated</th><th className="right">Innocent cleared</th></tr></thead>
-          <tbody>{AGENTS.map(([k, name]) => { const v = agent?.verdicts?.[k]; const f = (x: any) => (x ? `${x.hits} of ${x.n}` : "Pending"); return (
-            <tr key={k}><td>{name}</td><td className="right">{f(v?.correct_overall)}</td><td className="right">{f(v?.coverage)}</td><td className="right">{f(v?.correct_when_covered)}</td>
-              <td className="right">{f(v?.laundering_escalated)}</td><td className="right">{f(v?.innocent_cleared)}</td></tr>); })}</tbody>
-        </table></div>
-        {agent && <p>Compared with the detector alone, the full system fixed <strong>{agent.D_versus_A.helped}</strong> decisions and broke <strong>{agent.D_versus_A.hurt}</strong> (exact McNemar p = {Number(agent.D_versus_A.mcnemar_exact_p.toPrecision(2))}). A sample this small can only show large differences{agent.D_versus_A.mcnemar_exact_p < 0.05 ? ", and this one is large" : ""}.</p>}
-        {r.test_agent && <p><strong>The detector should keep the decision.</strong> The agent’s recommendation should not be relied on.</p>}
+
+      <section className="band tint">
+        <h2 className="big">The agent made decisions worse</h2>
+        <p className="lead">All five methods judged the same {a.cases} alerts, half laundering and half innocent.</p>
+        <div className="bars" role="table" aria-label="Decisions by method">
+          {WAYS.map(([key, name]) => {
+            const v = a.verdicts[key], right = v.correct_overall.hits, person = v.coverage.n - v.coverage.hits, wrong = v.coverage.hits - right;
+            return (
+              <div key={key} role="row" className={key === "D_full_system" || key === "A_detector" ? "strong" : ""}>
+                <span role="rowheader">{name}</span>
+                <span role="cell" className="stack" title={`${right} right, ${person} left to a person, ${wrong} wrong`}>
+                  <i className="b-right" style={{ flexGrow: right }}>{right}</i>
+                  {person > 0 && <i className="b-person" style={{ flexGrow: person }}>{person}</i>}
+                  <i className="b-wrong" style={{ flexGrow: wrong }}>{wrong}</i>
+                </span>
+              </div>
+            );
+          })}
+        </div>
+        <p className="legend"><Tag o="right" /><Tag o="person" /><Tag o="wrong" /></p>
+        <p>When the agent and the fraud model both decided, the agent fixed <b>{a.D_versus_A.helped}</b> of the model’s mistakes and broke <b>{a.D_versus_A.hurt}</b> of its correct decisions. A gap this lopsided is very unlikely to be chance (exact McNemar p = {Number(a.D_versus_A.mcnemar_exact_p.toPrecision(2))}).</p>
+        <details>
+          <summary>All the numbers</summary>
+          <div className="scroll"><table>
+            <thead><tr><th>Method</th><th className="r">Right</th><th className="r">Decided</th><th className="r">Laundering caught</th><th className="r">Innocent cleared</th></tr></thead>
+            <tbody>{WAYS.map(([key, name]) => { const v = a.verdicts[key], f = (x: any) => `${x.hits} of ${x.n}`; return <tr key={key}><td>{name}</td><td className="r">{f(v.correct_overall)}</td><td className="r">{f(v.coverage)}</td><td className="r">{f(v.laundering_escalated)}</td><td className="r">{f(v.innocent_cleared)}</td></tr>; })}</tbody>
+          </table></div>
+        </details>
       </section>
-      <section>
-        <h2>Does the checker work?</h2>
-        {checker ? <p>Correct claims were deliberately corrupted with a wrong amount, account, date or direction. The checker caught <strong>{checker.corrupted_claims_caught} of {checker.corrupted_claims}</strong> corrupted claims and wrongly rejected <strong>{checker.correct_claims_rejected} of {checker.correct_claims}</strong> correct ones (synthetic data).</p> : <p>Pending</p>}
-        {u && <p>In the agent’s own work, claims the data did not support fell from {u.D_before_checker.hits} of {u.D_before_checker.n} before the check to {u.D_after_checker.hits} of {u.D_after_checker.n} after it.</p>}
-        <p className="muted">This shows that stated facts match the data. It does not show that the conclusion drawn from them is right.</p>
+
+      <section className="band">
+        <h2 className="big">On real payments, a fraud model caught {pct(b.recall, 0)} of fraud</h2>
+        <p className="lead">This is a separate model from the one above, because it learned from real, anonymised card payments. It was tested on {head.rows.toLocaleString("en-US")} payments from a later period, flagged {pct(b.flag_rate)} of them, and was right about {pct(b.precision)} of those.</p>
+        <h3>Average precision of each model, higher is better</h3>
+        <div className="bars" role="table" aria-label="Average precision by model">
+          {MODELS.map(([key, name]) => {
+            const m = t.models[key], [lo, hi] = m.interval_95.average_precision;
+            return (
+              <div key={key} role="row" className={key === t.headline_model ? "strong" : ""}>
+                <span role="rowheader">{name}{key === t.headline_model && " (chosen before the test)"}</span>
+                <span role="cell" className="solo" title={`${num(m.average_precision)}, 95% interval ${range([lo, hi], false)}`}>
+                  <i style={{ width: `${(m.average_precision / top) * 100}%` }} /><s style={{ left: `${(lo / top) * 100}%`, width: `${((hi - lo) / top) * 100}%` }} />
+                  <b style={{ left: `${(hi / top) * 100}%` }}>{num(m.average_precision)}</b>
+                </span>
+              </div>
+            );
+          })}
+        </div>
+        <p className="quiet">The thin line is the 95% interval. A random guess would score {num(head.fraud_rate)}, the share of payments that are fraud.</p>
+        <p>Graph features added nothing measurable here: a change of {num(g.difference)}, with an interval from {num(g.interval_95[0])} to {num(g.interval_95[1])}. The graph neural network lost to XGBoost, which learns from the table directly.</p>
+        <details>
+          <summary>All the numbers</summary>
+          <div className="scroll"><table>
+            <thead><tr><th>Model</th><th className="r">Average precision</th><th className="r">95% interval</th><th className="r">Fraud caught</th><th className="r">Precision</th><th className="r">Flagged</th></tr></thead>
+            <tbody>{MODELS.map(([key, name]) => { const m = t.models[key], x = m.budgets["0.05"]; return <tr key={key}><td>{name}</td><td className="r">{num(m.average_precision)}</td><td className="r">{range(m.interval_95.average_precision, false)}</td><td className="r">{pct(x.recall)}</td><td className="r">{pct(x.precision)}</td><td className="r">{pct(x.flag_rate)}</td></tr>; })}</tbody>
+          </table></div>
+        </details>
       </section>
-      {j && (
-        <section>
-          <h2>What did blind judges think of the notes?</h2>
-          <p>Separate Claude models read {j.packets.B + j.packets.D} notes, each twice, without knowing the project or which method wrote them. They spotted a planted error in {j.planted_errors_caught} readings that had one.</p>
-          <p>They found {j.statements.one_shot.supported} of {total(j.statements.one_shot)} statements supported for the one-shot model and {j.statements.full_system.supported} of {total(j.statements.full_system)} for the full system. They rated how well the conclusion followed at {j.mean_conclusion_rating.one_shot.toFixed(1)} and {j.mean_conclusion_rating.full_system.toFixed(1)} out of 5.</p>
-          <p className="muted">The checker only covers numbers and accounts. Sentences of opinion, such as “this looks like bill payments”, pass through unchecked, and the judges found some of them contradicted.</p>
-        </section>
-      )}
+
+      <section className="band">
+        <div className="reasons two">
+          <div><h2>The fact checker works</h2>
+            <p>I corrupted {k.corrupted_claims.toLocaleString("en-US")} true claims with a wrong amount, account, date or direction. It caught <b>{k.corrupted_claims_caught === k.corrupted_claims ? "all of them" : k.corrupted_claims_caught.toLocaleString("en-US")}</b> and wrongly rejected {k.correct_claims_rejected} of {k.correct_claims} true ones.</p>
+            <p>In the agent test, claims the data did not support fell from {u.D_before_checker.hits} of {u.D_before_checker.n} to {u.D_after_checker.hits} of {u.D_after_checker.n}.</p></div>
+          <div><h2>But good facts did not make good notes</h2>
+            <p>Claude models judged {j.packets.B + j.packets.D} notes without knowing the project or who wrote them. They found {j.statements.full_system.supported} of {total(j.statements.full_system)} statements supported for the full system, and {j.statements.one_shot.supported} of {total(j.statements.one_shot)} for the AI asked once.</p>
+            <p>Opinions such as “this looks like bill payments” pass through the checker, and the judges found some of them contradicted.</p></div>
+        </div>
+      </section>
     </>
   );
 }

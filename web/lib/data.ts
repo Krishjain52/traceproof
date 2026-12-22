@@ -18,7 +18,7 @@ export type Case = {
   rejected_first: { type: string; reason: string }[];
   tools: { tool: string; args: Record<string, unknown>; ms: number; error: boolean }[];
   model: string | null; edges: Edge[]; hidden: { sources: number; destinations: number };
-  truth: { label: number } | null;
+  truth: { label: number; A_detector?: string } | null;
 };
 
 export const split = cases.split;
@@ -26,21 +26,9 @@ export const allCases = cases.cases as unknown as Case[];
 // Result files appear as the project produces them, so every lookup may be missing.
 export const results_: Record<string, any> = results;
 
-export const LABEL: Record<string, string> = {
-  escalate: "Escalate", likely_legitimate: "Likely legitimate", needs_human: "Needs human",
-};
-
-export function outcome(c: Case): "right" | "wrong" | "abstained" | null {
-  if (!c.truth) return null;
-  if (c.recommendation === "needs_human") return "abstained";
-  return (c.recommendation === "escalate") === (c.truth.label === 1) ? "right" : "wrong";
-}
-
 export const pct = (x: number | null | undefined, digits = 1) =>
   x == null ? "Pending" : `${(100 * x).toFixed(digits)}%`;
 export const num = (x: number | null | undefined, digits = 3) =>
   x == null ? "Pending" : x.toFixed(digits);
 export const range = (x: number[] | undefined, asPercent = true) =>
   !x ? "" : asPercent ? `${(100 * x[0]).toFixed(1)}–${(100 * x[1]).toFixed(1)}%` : `${x[0].toFixed(3)}–${x[1].toFixed(3)}`;
-export const money = (x: number) =>
-  x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
