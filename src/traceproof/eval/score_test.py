@@ -14,6 +14,7 @@ from pathlib import Path
 import pandas as pd
 
 from traceproof.eval import agent_report
+from traceproof.eval.freeze import verify
 from traceproof.eval.metrics import at_threshold, average_precision
 from traceproof.eval.vesta_report import compare_variants, report
 
@@ -116,7 +117,9 @@ def main() -> None:
     run = 1 + sum(e["part"] == a.part for e in earlier)
     if run > 1 and not a.reason:
         raise SystemExit("Already scored. A rerun needs --reason, and both runs are published.")
-    result, used = PARTS[a.part](SEALED, json.loads((RESULTS / "frozen.json").read_text()))
+    frozen = json.loads((RESULTS / "frozen.json").read_text())
+    verify(frozen)
+    result, used = PARTS[a.part](SEALED, frozen)
     commit = subprocess.run(
         ["git", "rev-parse", "HEAD"], check=False, capture_output=True, text=True
     ).stdout.strip()

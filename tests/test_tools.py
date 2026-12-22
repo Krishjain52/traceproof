@@ -93,3 +93,27 @@ def test_rows_are_capped(tools, con):  # noqa: F811
     )
     out = Tools(con, AS_OF, "big").call("list_transactions", {"account": HUB})
     assert out["shown"] == MAX_ROWS < out["total_matching"]
+
+
+def test_changing_the_future_never_changes_any_tool_output(tools, con):  # noqa: F811
+    # Two currencies leave one account, so ranking depends on each currency's typical payment.
+    con.execute(
+        """CREATE OR REPLACE VIEW mixed AS SELECT * FROM txf UNION ALL
+        SELECT 500 + n, TIMESTAMP '2022-09-05 09:40:00' + INTERVAL (n) MINUTE, '070_HUB', '3_' || n,
+               900 + n, 'Euro', 900 + n, 'Euro', 'Wire' FROM range(20) r(n)"""
+    )
+    con.execute(
+        """CREATE OR REPLACE VIEW mixed_later AS SELECT * FROM mixed UNION ALL
+        SELECT 1000 + n, TIMESTAMP '2022-09-05 14:01:00' + INTERVAL (n) MINUTE, '1_A', '070_HUB',
+               1e9, 'US Dollar', 1e9, 'US Dollar', 'Wire' FROM range(60) r(n)"""
+    )
+    calls = [
+        ("account_summary", {}), ("list_transactions", {}), ("trace_forward", {}),
+        ("trace_backward", {}), ("find_cycles", {}), ("counterparties", {"direction": "out"}),
+        ("peer_comparison", {"metric": "SUM_IN", "currency": USD}),
+    ]  # fmt: skip
+    for account in (HUB, "1_A"):
+        for name, args in calls:
+            before = Tools(con, AS_OF, "mixed").call(name, {"account": account, **args})
+            after = Tools(con, AS_OF, "mixed_later").call(name, {"account": account, **args})
+            assert before == after, name

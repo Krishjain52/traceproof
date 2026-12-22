@@ -7,13 +7,37 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from traceproof.agent import prompts
 from traceproof.eval.cases import ALERT_BUDGET, queue, threshold
 from traceproof.eval.vesta_report import compare_variants
 
 RESULTS = Path("results")
 CASES_PER_CLASS = 30
-MODEL = "gemini-3.5-flash-lite"
+MODEL = "gemini-3.1-flash-lite"
+
+
+def fingerprints() -> dict[str, str]:
+    """Hashes of everything that decides a test result: code, prompts, models and predictions."""
+    files = [
+        *Path("src/traceproof").rglob("*.py"),
+        *Path("data/vesta").glob("scores_*_test.parquet"),
+        Path("data/ibm/detector.json"),
+        Path("data/ibm/test_scored_unlabelled.parquet"),
+        Path("docs/PROTOCOL.md"),
+    ]
+    display = {"src/traceproof/eval/export_site.py", "src/traceproof/demo.py"}
+    return {
+        str(f): hashlib.sha256(f.read_bytes()).hexdigest()
+        for f in sorted(files)
+        if str(f) not in display
+    }
+
+
+def verify(frozen: dict) -> None:
+    """Refuse to go on if anything changed since the freeze."""
+    now = fingerprints()
+    changed = [f for f in {*now, *frozen["sha256"]} if now.get(f) != frozen["sha256"].get(f)]
+    if changed:
+        raise SystemExit(f"Changed since the freeze: {', '.join(sorted(changed))}")
 
 
 def balanced_cutoff(y, scores) -> float:
@@ -26,9 +50,6 @@ def balanced_cutoff(y, scores) -> float:
 
 def main() -> None:
     alerts = queue(pd.read_parquet("data/ibm/validation_scored.parquet"), threshold())
-    text = json.dumps(
-        [prompts.TOOL_AGENT, prompts.ONE_SHOT, prompts.REPAIR, prompts.TOOLS, prompts.SUBMIT]
-    )
     vesta, precision, frames = {}, {}, {}
     for path in sorted(RESULTS.glob("vesta_validation_*.json")):
         r = json.loads(path.read_text())
@@ -46,9 +67,9 @@ def main() -> None:
         "past_rates": json.loads(Path("data/ibm/past_rates.json").read_text()),
         "cases_per_class": CASES_PER_CLASS,
         "agent_model": MODEL,
-        "prompt_sha256": hashlib.sha256(text.encode()).hexdigest(),
         "headline_model": max(precision, key=precision.get),
         "vesta_thresholds": vesta,
+        "sha256": fingerprints(),
     }
     y = next(iter(frames.values())).y
     comparisons = {"split": "validation", **compare_variants(frames, y)}

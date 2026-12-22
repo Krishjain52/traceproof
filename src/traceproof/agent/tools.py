@@ -195,7 +195,7 @@ class Tools:
             rows = self._rows(
                 f"""WITH f(i, node, since, hop) AS (VALUES {marks}),
                     med AS (SELECT payment_currency AS c, median(amount_paid) AS m FROM {{t}}
-                            WHERE payment_currency IN (SELECT DISTINCT payment_currency FROM {{t}}
+                            WHERE ts <= ?::TIMESTAMP AND payment_currency IN (SELECT DISTINCT payment_currency FROM {{t}}
                               WHERE {near} IN (SELECT node FROM f)) GROUP BY 1)
                     SELECT f.i, t.txn_id, t.ts, t.from_account, t.to_account, t.amount_paid,
                            t.payment_currency, t.payment_format, t.amount_paid / med.m AS size
@@ -205,7 +205,7 @@ class Tools:
                     QUALIFY row_number() OVER (PARTITION BY f.i ORDER BY size DESC, t.txn_id)
                             <= {BRANCHES if hop else BRANCHES * 3}
                     ORDER BY f.i, size DESC, t.txn_id""",
-                [*values, b if forward else a],
+                [*values, self.as_of, b if forward else a],
             )
             grown, extended = [], set()
             for r in rows:

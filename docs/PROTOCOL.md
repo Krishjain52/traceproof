@@ -23,6 +23,8 @@ numbers are in `results/frozen.json`.
 
 - **Queue:** account-days on 9 and 10 September scoring above the alert threshold, one alert per
   account.
+- **Agent model:** Gemini 3.1 Flash-Lite through the free API, temperature 0, fixed seed. The
+  provider can change a hosted model, so the reported version is stored with every reply.
 - **Cases:** 60 from that one queue, 30 laundering and 30 innocent. This is balanced on purpose
   and is not the real-world rate.
 - **Label:** laundering means the account took part in a labelled laundering transaction that day.
@@ -44,3 +46,5 @@ numbers are in `results/frozen.json`.
 - A person draws the cases and runs the scoring. The labels stay outside the repo.
 - Each part is scored once. A rerun needs a written reason, and both results are published.
 - Nothing is tuned on test results.
+- Code, models, predictions and this file are hashed in `results/frozen.json`. Drawing, running and
+  scoring all stop if any of them has changed.

@@ -1,0 +1,122 @@
+{
+  "alert_budget": "0.005",
+  "alert_threshold": 0.12767286598682404,
+  "detector_cutoff_for_condition_a": 0.45952099561691284,
+  "past_rates": [
+    {
+      "from": 0.0,
+      "to": 0.1545,
+      "rate": 0.13
+    },
+    {
+      "from": 0.1545,
+      "to": 0.2065,
+      "rate": 0.08
+    },
+    {
+      "from": 0.2065,
+      "to": 0.3154,
+      "rate": 0.2
+    },
+    {
+      "from": 0.3154,
+      "to": 0.6789,
+      "rate": 0.4
+    },
+    {
+      "from": 0.6789,
+      "to": 1.0,
+      "rate": 0.89
+    }
+  ],
+  "cases_per_class": 30,
+  "agent_model": "gemini-3.1-flash-lite",
+  "headline_model": "tabular",
+  "vesta_thresholds": {
+    "gnn": {
+      "0.01": 0.9539352655410768,
+      "0.02": 0.7504910826683046,
+      "0.05": 0.3198316097259522,
+      "0.10": 0.1548963636159897
+    },
+    "graph": {
+      "0.01": 0.8959494233131409,
+      "0.02": 0.3896564245223999,
+      "0.05": 0.08448591828346252,
+      "0.10": 0.03487648442387581
+    },
+    "graph_no_v": {
+      "0.01": 0.8623611330986023,
+      "0.02": 0.3841502368450165,
+      "0.05": 0.08668102324008942,
+      "0.10": 0.03648759797215462
+    },
+    "logistic": {
+      "0.01": 0.40462106466293335,
+      "0.02": 0.2631877362728119,
+      "0.05": 0.1312139481306076,
+      "0.10": 0.07605557888746262
+    },
+    "rules": {
+      "0.01": 7.990423202514648,
+      "0.02": 5.787873268127441,
+      "0.05": 3.877063035964966,
+      "0.10": 2.761692762374878
+    },
+    "tabular": {
+      "0.01": 0.932968020439148,
+      "0.02": 0.3997545540332794,
+      "0.05": 0.06997135281562805,
+      "0.10": 0.02870412915945053
+    },
+    "tabular_no_v": {
+      "0.01": 0.8838936686515808,
+      "0.02": 0.40916645526885986,
+      "0.05": 0.07932917028665543,
+      "0.10": 0.031883180141448975
+    }
+  },
+  "sha256": {
+    "data/ibm/detector.json": "add3a458575e256b9c149205b52968a9278228bb31b47dee9d8347ca7f24a24a",
+    "data/ibm/test_scored_unlabelled.parquet": "a6b78cd4dd32468ae541bca4502c02754f1f197ca554dc1be9a20437c854e7e0",
+    "data/vesta/scores_gnn_test.parquet": "3dd8a1898bedb0992a57367e0797ecf02c03710bae956d4e9f1d58b927a9ea3e",
+    "data/vesta/scores_graph_no_v_test.parquet": "f2c4b01eba53681e453ddc6615ccb40b3b5a8cfa879f3fcebcd08afed2725e28",
+    "data/vesta/scores_graph_test.parquet": "b31c73e6275a67fb11490e6d4da99dbde54767e103540c4b1cc8fb1fccfc5ab1",
+    "data/vesta/scores_logistic_test.parquet": "c23a3fbf53c0f090bb9438f855121ebe8feb84fe8d3d1d6d62d229236e28972f",
+    "data/vesta/scores_rules_test.parquet": "030338362dd1530dc0a842f91d0eff4704f8ec8af42e100ca20ba5a807cd5041",
+    "data/vesta/scores_tabular_no_v_test.parquet": "589ac8d0d3456befa846387522d114d0e3484baf5a0dac562ec7116d81e25eb5",
+    "data/vesta/scores_tabular_test.parquet": "8f7a062ddbed9d5edc5bd894aec2582a964d095af28bdf3a774d993526e64a8a",
+    "docs/PROTOCOL.md": "c6b34074e8dbc842300aae7215a1617653cc82e6707ee04865320096da88ce01",
+    "src/traceproof/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/traceproof/agent/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/traceproof/agent/investigate.py": "72c72cf3983d86f90f4c5487da24623a27970c5fe94b0b29e860d83d71d76743",
+    "src/traceproof/agent/llm.py": "ab2f44c2610adcc910b570020bd4b760f94e76266777dcc86adf827f46f8ca9e",
+    "src/traceproof/agent/prompts.py": "bca172dae51131db7f489080cc3997dcab174dd9fc29b489e3af3444729f21db",
+    "src/traceproof/agent/tools.py": "1fbfc3e6cd6224fc331bd6cfb4fb7fbfba0cfc90651c25864b67808ac51eb34c",
+    "src/traceproof/checker/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/traceproof/checker/check.py": "232c1777a69354a2399c78635970f475b5d016583d2de4b3addc01da61876d41",
+    "src/traceproof/checker/claims.py": "a0c76af4da825ccf5391e6b0dd3628bb96b36bd99b73aa099966022d48dfc207",
+    "src/traceproof/checker/note.py": "c10a8c628e99a1a015f290b6ff1440f17445c850656f3efd95418b30de0aa548",
+    "src/traceproof/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/traceproof/data/seal.py": "a9c45a7d43f438ea0877dd91c71d80dffc7746b49a87179deb1e113146e55a73",
+    "src/traceproof/data/splits.py": "4fcb8a799237663ad96b5a6ea6716fcc2c9a64e618eb97bfd12e16d44fe8ecdf",
+    "src/traceproof/eval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/traceproof/eval/agent_report.py": "934baca667895658697302d7281867ff7ea2b517c2e66694f4ad53e0f4f5786e",
+    "src/traceproof/eval/agent_validation.py": "bfda535cd0ebbe4c7138152213ac24d884282a1b526fe58eb5ae426cb64aa806",
+    "src/traceproof/eval/cases.py": "59dddbf4fcfb3ca831ca7a8d68b57a8c0ad2a68d2ab6906cbc89e7e632277685",
+    "src/traceproof/eval/checker_test.py": "70ef8ca2574c200310088860540e139f648af41a6c1e63583b39d35644f28ab3",
+    "src/traceproof/eval/draw_test.py": "1e5952b7ef5be5ba66b811e7780fc5f48816e2a34e62e366a356ff10a172070e",
+    "src/traceproof/eval/freeze.py": "7ad34b5b81860146da9f2d3b540ba2717a43362c072f7faa61e5c136d0973128",
+    "src/traceproof/eval/metrics.py": "9086ae322d436372f19a82c291b368d870011179a18fe10f57697097988ce8bc",
+    "src/traceproof/eval/run_agent.py": "52aa07e04830b5f001787aacb90b0d51325070ad8b02b28c5e51e08bc9ba03db",
+    "src/traceproof/eval/score_test.py": "f853c0906c067e4be8ca31f326fe344cd1dc90646072ee74da9b97b8ce8f77ba",
+    "src/traceproof/eval/vesta_report.py": "5a3010f444ca3dc9e602e5ba9eeba8e1220d225ef297c4f8db4ea8b2dc7e4230",
+    "src/traceproof/features/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/traceproof/features/ibm_alerts.py": "3de557df95f99599cab78cef7665270542b122f0e72902736b0c601544729f4c",
+    "src/traceproof/features/vesta.py": "a73db79382245429f42115393ee53b38ce4f7a591b55fff936ca7ec98d4f79f4",
+    "src/traceproof/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/traceproof/models/gnn.py": "55124bc5c2b9ba2ff572fe7d6614733c3a663e8b391ae70a7223fe99cf63a332",
+    "src/traceproof/models/ibm_detector.py": "9db972e5936b17aaaad891810be691fbd77502a46cedd042875fa33c896f1ce4",
+    "src/traceproof/models/vesta.py": "81a7f6c954026d0b4db6ed0bc39e992757479a157e500d8eed73a838f4346f79"
+  }
+}

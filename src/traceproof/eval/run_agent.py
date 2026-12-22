@@ -9,6 +9,7 @@ from pathlib import Path
 from traceproof.agent.investigate import full_system, one_shot
 from traceproof.agent.llm import Gemini, QuotaExhausted
 from traceproof.eval.cases import connect
+from traceproof.eval.freeze import MODEL, verify
 
 RUNNERS = {"B": one_shot, "D": full_system}
 
@@ -17,12 +18,14 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("cases", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("--model", default="gemini-3.5-flash-lite")
+    p.add_argument("--model", default=MODEL)
     p.add_argument("--conditions", default="BD")
     p.add_argument("--limit", type=int)
     p.add_argument("--rpm", type=float, default=10)
     p.add_argument("--workers", type=int, default=4)
     a = p.parse_args()
+    if a.cases.name == "test_cases.json":
+        verify(json.loads(Path("results/frozen.json").read_text()))
     done = set()
     if a.out.exists():
         done = {(r["case_id"], r["condition"]) for r in map(json.loads, a.out.open())}

@@ -1,0 +1,39 @@
+{
+  "split": "validation",
+  "graph_features": {
+    "new": "graph",
+    "old": "tabular",
+    "difference": -0.0025522618222141302,
+    "interval_95": [
+      -0.009217661302338778,
+      0.004440514044734839
+    ]
+  },
+  "graph_features_without_v": {
+    "new": "graph_no_v",
+    "old": "tabular_no_v",
+    "difference": -0.0026422675623191116,
+    "interval_95": [
+      -0.012148577592680796,
+      0.006517634495217024
+    ]
+  },
+  "v_columns": {
+    "new": "tabular",
+    "old": "tabular_no_v",
+    "difference": 0.01639410021637866,
+    "interval_95": [
+      0.0056599663288127555,
+      0.02620088253951962
+    ]
+  },
+  "gnn_against_best_table_model": {
+    "new": "gnn",
+    "old": "tabular",
+    "difference": -0.09847016168701783,
+    "interval_95": [
+      -0.1209238162425926,
+      -0.07799381456239349
+    ]
+  }
+}

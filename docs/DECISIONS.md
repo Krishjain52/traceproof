@@ -30,3 +30,25 @@ miss a path, so "no cycle found" is never treated as proof that there is none.
 **The IBM alert detector scores whole account-days.** Days that contain a split boundary
 (6 and 8 September) are left out of every split. ACH payments are its strongest signal, which is
 probably an artefact of how the synthetic data was generated, not a fact about real banks.
+
+**Graph features did not help on the Vesta data.** On validation they changed average precision by
+-0.003 (95% interval -0.009 to 0.004). The table-only XGBoost is the headline model.
+
+**The graph network lost to XGBoost, and blending did not help.** Validation average precision was
+0.515 against 0.613. Mixing the network in at 10%, 20% or 30% made the result worse, so no blend is
+used. The network was not tuned further.
+
+**The agent's first version did worse than the detector alone.** It treated unbalanced money flows as
+suspicious, although the data covers only a few days. All validation versions, including the bad one,
+are kept in `results/agent_validation.json`.
+
+**The agent model was changed for quota, not for score.** Gemini 3.1 Flash-Lite had enough free daily
+requests for 60 cases. Gemini 3.5 Flash-Lite did not.
+
+**An independent leakage audit found three problems, fixed before the freeze.** (1) Test cases were
+drawn with a fixed seed, so the labels could be rebuilt from project files. The seed is now random and
+sealed. (2) Tracing ranked payments using a median that included later dates. It now stops at the
+alert time, and a test covers it. (3) The checker revealed whether a future transaction id existed.
+
+**Known limits the audit raised.** The IBM data is public, so the language model may have seen it. In
+real use fraud labels arrive weeks late, but here training uses labels right up to the split.

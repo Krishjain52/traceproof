@@ -126,9 +126,9 @@ class Checker:
                   WHERE txn_id IN ({marks})"""
         found = {row[0]: row for row in self.con.execute(sql, ids).fetchall()}
         if any(i not in found for i in ids):
-            raise Unknown("a cited transaction does not exist")
+            raise Unknown("a cited transaction is not in the data up to the alert time")
         if any(row[1] > self.as_of for row in found.values()):
-            raise Unknown("a cited transaction is after the alert time")
+            raise Unknown("a cited transaction is not in the data up to the alert time")
         return [found[i] for i in ids]
 
     def _time_gap(self, c: TimeGap):
