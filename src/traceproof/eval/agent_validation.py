@@ -21,7 +21,8 @@ def main() -> None:
     a = p.parse_args()
     runs = [json.loads(line) for f in a.runs for line in f.open()]
     cases = {c["case_id"]: c["score"] for c in json.loads(a.cases.read_text())}
-    labels = json.loads(a.labels.read_text())
+    ran = {r["case_id"] for r in runs}  # a pilot may cover only the first cases in the file
+    labels = {k: v for k, v in json.loads(a.labels.read_text()).items() if k in ran}
     alerts = queue(pd.read_parquet("data/ibm/validation_scored.parquet"), threshold())
     result = score(runs, labels, cases, balanced_cutoff(alerts.y, alerts.score))
     path = Path("results/agent_validation.json")
